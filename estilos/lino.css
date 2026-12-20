@@ -1,0 +1,39 @@
+/* ESTILO «lino» · luminoso, casi todo claro, serif de alto contraste con
+   texto en grotesca redondeada. Tarjetas sobre el vídeo.
+   Pide: portada abajo + textos tarjeta. Bueno para casas de playa y reformas blancas. */
+@import url('https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,400;0,500;1,400&family=Manrope:wght@300;400;600&display=swap');
+
+:root {
+  --oscuro: #24302e;           /* verde pizarra en lugar de negro */
+  --claro: #f7f5f0;
+  --tinta: #24302e;
+  --acento: #9c6b3f;
+  --apagado: #7d857f;
+  --linea: #e3e0d8;
+  --tarjeta: #fffefb;
+  --display: 'Cormorant', Georgia, serif;
+  --texto: 'Manrope', system-ui, sans-serif;
+  --peso-display: 500;
+  --track-display: -0.005em;
+  --track-ante: 0.22em;
+  --tam-portada: clamp(60px, 9vw, 136px);
+  --radio: 0;
+  --radio-boton: 0;
+  --sombra: 0 18px 40px -24px rgba(36,48,46,.35);
+  --zoom-video: 0.05;
+  --velo: linear-gradient(180deg, rgba(20,28,26,.3) 0%, rgba(20,28,26,0) 25%);
+  --mapa-filtro: grayscale(.85) sepia(.15) brightness(1.04);
+}
+.ante { font-weight: 600; }
+.cap h2, .cab h2, .detalle h2 { font-style: italic; }
+.portada h1 { font-style: italic; }
+.cifras { background: var(--claro); color: var(--tinta); --linea-osc: var(--linea); }
+.cifras b { color: var(--oscuro); }
+.pausa { background: var(--claro); color: var(--tinta); }
+.galeria { background: var(--claro); color: var(--tinta); }
+.galeria .puntos button { background: var(--linea); }
+.galeria .flechag { border-color: var(--tinta); color: var(--tinta); background: transparent; }
+.galeria .flechag:hover { background: var(--tinta); color: var(--claro); }
+.plano .pic { background: var(--claro); }
+.plano li { border-top-style: dashed; }
+.boton { border-width: 1px; letter-spacing: .14em; }

@@ -1,0 +1,122 @@
+{
+  "slug": "villa-albada",
+  "origen": "ia",
+  "idioma": "es",
+  "idiomas": ["es"],
+  "meta": {
+    "titulo": "Villa Albada · Altea",
+    "descripcion": "Villa mediterránea de dos plantas con piscina privada orientada al sur, en la sierra de Altea."
+  },
+  "marca": {
+    "nombre": "Villa Albada",
+    "subtitulo": "Altea · Costa Blanca",
+    "boton": "Solicitar visita"
+  },
+  "diseno": { "estilo": "piedra", "portada": "centro", "textos": "lados" },
+  "formulario": { "tipo": "demo" },
+
+  "tramos": {
+    "aerea":   { "video": "media/video.mp4", "inicio": 0.0, "fin": 4.35 },
+    "fachada": { "video": "media/video.mp4", "inicio": 4.0, "fin": 8.0 }
+  },
+
+  "secciones": [
+    {
+      "tipo": "video", "tramo": "aerea", "alto": 520,
+      "portada": {
+        "ante": "Vivienda exclusiva · Sierra de Altea, frente al Mediterráneo",
+        "titulo": "Villa<br>Albada",
+        "texto": "Dos plantas. Piscina privada orientada al sur.<br>Piedra, cal y luz de la Costa Blanca.",
+        "pista": "Desliza para recorrer la casa"
+      },
+      "textos": [
+        { "desde": 0.18, "hasta": 0.42, "lado": "izq", "ante": "La parcela", "titulo": "1.020 m² entre<br>bancales y pinar",
+          "texto": "Una ladera aterrazada con vistas abiertas a la sierra y a la bahía de Altea. Sin vecinos enfrente, solo paisaje." },
+        { "desde": 0.48, "hasta": 0.72, "lado": "der", "ante": "Exterior", "titulo": "Piscina de 12 metros<br>mirando al sur",
+          "texto": "Lámina de agua de 12 × 4 m con playa de travertino y porche con pérgola de iroko para las tardes de verano." },
+        { "desde": 0.78, "hasta": 0.99, "lado": "izq", "ante": "Jardín", "titulo": "Cipreses, olivos<br>y sombra",
+          "texto": "Jardín mediterráneo de bajo consumo, con riego por goteo y un muro de piedra seca que cierra la finca." }
+      ]
+    },
+    {
+      "tipo": "cifras",
+      "items": [
+        { "valor": "280", "unidad": "m²", "etiqueta": "Construidos" },
+        { "valor": "4", "etiqueta": "Dormitorios" },
+        { "valor": "3", "etiqueta": "Baños + aseo" },
+        { "valor": "1", "etiqueta": "Piscina privada" }
+      ]
+    },
+    {
+      "tipo": "pausa", "ante": "Llegamos a la casa", "titulo": "Bajamos a la entrada",
+      "texto": "Muro de mampostería, puerta de iroko y revoco de cal. Así recibe Villa Albada."
+    },
+    {
+      "tipo": "video", "tramo": "fachada", "alto": 420,
+      "textos": [
+        { "desde": 0.08, "hasta": 0.38, "lado": "der", "ante": "Acceso norte", "titulo": "Una fachada<br>discreta a la calle",
+          "texto": "Hacia el camino, la casa se cierra: huecos pequeños, piedra caliza del lugar y un volumen blanco limpio." },
+        { "desde": 0.45, "hasta": 0.72, "lado": "izq", "ante": "Materiales", "titulo": "Piedra, cal<br>y madera",
+          "texto": "Zócalo de mampostería, revoco de cal blanco roto y carpintería de aluminio bronce. Fresca en verano, cálida en invierno." },
+        { "desde": 0.78, "hasta": 1.01, "lado": "der", "ante": "Bienvenida", "titulo": "La puerta<br>de iroko",
+          "texto": "Un vestíbulo de 15 m² que reparte la zona de día y la escalera." }
+      ]
+    },
+    {
+      "tipo": "planos", "ante": "La distribución", "titulo": "Planos de la vivienda",
+      "texto": "240 m² útiles en dos plantas, más 37 m² de terraza y 36 m² de porche. Pulsa un plano para ampliarlo.",
+      "plantas": [
+        { "imagen": "media/plano_pb.png", "titulo": "Planta baja · Zona de día", "meta": "138,41 m² útiles",
+          "estancias": [["Salón-comedor abierto al porche", "55,63 m²"], ["Cocina independiente", "20,68 m²"], ["Dormitorio 4 (invitados)", "18,06 m²"],
+                        ["Vestíbulo", "14,87 m²"], ["Baño 2 · aseo · lavadero", "16,12 m²"], ["Porche con pérgola", "36,00 m²"]] },
+        { "imagen": "media/plano_p1.png", "titulo": "Planta primera · Zona de noche", "meta": "101,88 m² útiles + terraza",
+          "estancias": [["Dormitorio principal con vestidor y baño", "43,09 m²"], ["Estudio", "14,34 m²"], ["Dormitorios 2 y 3", "23,00 m²"],
+                        ["Baño 3", "8,27 m²"], ["Distribuidor", "7,90 m²"], ["Terraza transitable", "37,35 m²"]] }
+      ]
+    },
+    {
+      "tipo": "detalle", "lado": "izq", "imagen": "media/detalle_piscina.jpg",
+      "ante": "Orientación", "titulo": "Todo el día<br>mirando al sur",
+      "texto": "Salón, dormitorios y piscina se abren al mediodía. La fachada norte, casi ciega, protege del viento y del camino.",
+      "datos": [["Parcela", "30 × 34 m"], ["Piscina", "12 × 4 m · 1,50 m"], ["Porche", "12 × 3 m"]]
+    },
+    {
+      "tipo": "detalle", "lado": "der", "imagen": "media/detalle_puerta.jpg",
+      "ante": "Calidades", "titulo": "Materiales<br>del lugar",
+      "texto": "Elegidos para envejecer bien con el sol y la sal: nada de imitaciones, nada que pintar cada dos años.",
+      "datos": [["Fachada", "Revoco de cal"], ["Zócalo y muros", "Piedra caliza local"], ["Pérgola y puerta", "Madera de iroko"], ["Pavimento", "Travertino"]]
+    },
+    {
+      "tipo": "galeria", "ante": "La casa en imágenes", "titulo": "Galería",
+      "imagenes": [
+        { "src": "media/aerea.jpg", "pie": "La finca, desde el aire" },
+        { "src": "media/aerea2.jpg", "pie": "Bancales, sierra y luz de tarde" },
+        { "src": "media/fachada.jpg", "pie": "Fachada de acceso" },
+        { "src": "media/detalle_piscina.jpg", "pie": "Piscina y porche" },
+        { "src": "media/maqueta.jpg", "pie": "Maqueta 3D del proyecto" },
+        { "src": "media/plano_completo.png", "pie": "Plano de distribución", "ajuste": "contener" }
+      ]
+    },
+    {
+      "tipo": "mapa", "ante": "Ubicación", "titulo": "Entre la sierra y el mar",
+      "texto": "A diez minutos del casco antiguo de Altea y de la playa. Ubicación aproximada: la dirección exacta se facilita en la visita.",
+      "centro": [38.6125, -0.0800], "zoom": 12, "exacto": false, "radio": 600,
+      "puntos": [
+        { "nombre": "Casco antiguo de Altea", "lat": 38.5990, "lon": -0.0505 },
+        { "nombre": "Playa de la Roda", "lat": 38.5935, "lon": -0.0475 },
+        { "nombre": "Estación de TRAM de Altea", "lat": 38.5958, "lon": -0.0563 },
+        { "nombre": "Benidorm", "lat": 38.5411, "lon": -0.1225 },
+        { "nombre": "Aeropuerto de Alicante", "lat": 38.2822, "lon": -0.5582 }
+      ]
+    },
+    {
+      "tipo": "contacto", "imagen": "media/aerea.jpg",
+      "ante": "Altea · Costa Blanca", "titulo": "Villa Albada",
+      "precio": "1.195.000 €", "nota": "Entrega primavera 2028",
+      "boton": "Solicitar visita privada",
+      "legal": "Usaremos tus datos solo para gestionar la visita."
+    }
+  ],
+
+  "pie": { "texto": "Proyecto ficticio de demostración · imágenes y vídeo generados con IA · precios y datos orientativos" }
+}

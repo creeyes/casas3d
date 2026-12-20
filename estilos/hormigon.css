@@ -1,0 +1,36 @@
+/* ESTILO «hormigón» · arquitectónico y sobrio, una sola familia grotesca
+   en mayúsculas para títulos, líneas finas, nada de serif.
+   Pide: portada izq + textos abajo. Bueno para obra nueva contemporánea y áticos. */
+@import url('https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300;62..125,500;62..125,700&display=swap');
+
+:root {
+  --oscuro: #0e0f10;
+  --claro: #e9e8e4;
+  --tinta: #0e0f10;
+  --acento: #d24d2a;           /* un solo color fuerte, usado muy poco */
+  --apagado: #75777a;
+  --linea: #c9c8c3;
+  --tarjeta: #f4f3f0;
+  --display: 'Archivo', system-ui, sans-serif;
+  --texto: 'Archivo', system-ui, sans-serif;
+  --peso-display: 500;
+  --track-display: -0.03em;
+  --track-ante: 0.18em;
+  --tam-portada: clamp(56px, 11vw, 170px);
+  --tam-cap: clamp(30px, 3.6vw, 52px);
+  --radio: 0;
+  --radio-boton: 0;
+  --sombra: none;
+  --zoom-video: 0.12;
+  --mapa-filtro: grayscale(1) contrast(1.1);
+}
+body { font-stretch: 100%; }
+.portada h1, .cap h2, .cab h2, .pausa h2, .contacto h2, .detalle h2 { font-stretch: 75%; text-transform: uppercase; line-height: .9; }
+.ante { color: var(--blanco); opacity: .7; }
+.claro .ante { color: var(--tinta); }
+.ante::before { content: ''; display: inline-block; width: 22px; height: 2px; background: var(--acento); vertical-align: middle; margin-right: 10px; }
+.cifras b { font-stretch: 62%; font-weight: 300; }
+.plano, .mapa-caja { border: 1px solid var(--linea); }
+.detalle .txt { border-left: 1px solid var(--linea); }
+.boton { font-weight: 700; }
+.progreso { width: 2px; } .progreso i { width: 2px; background: var(--acento); }

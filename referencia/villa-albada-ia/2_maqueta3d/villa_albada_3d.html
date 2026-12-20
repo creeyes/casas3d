@@ -1,0 +1,696 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Villa Albada · Modelo 3D</title>
+<style>
+  :root { --ink:#2a2724; --muted:#7a7168; --accent:#8a3b2e; --paper:rgba(251,249,245,.92); }
+  * { box-sizing: border-box; }
+  html, body { margin:0; height:100%; overflow:hidden; background:#cfd8dc; font-family:"Helvetica Neue",Helvetica,Arial,sans-serif; color:var(--ink); }
+  #app { position:fixed; inset:0; }
+  #panel { position:fixed; top:16px; left:16px; width:280px; background:var(--paper); backdrop-filter:blur(8px);
+           border-radius:14px; padding:16px 16px 14px; box-shadow:0 8px 30px rgba(0,0,0,.15); z-index:5; }
+  #panel h1 { margin:0; font-size:20px; letter-spacing:3px; }
+  #panel .sub { margin:2px 0 12px; font-size:12px; color:var(--muted); }
+  .lbl { font-size:10.5px; letter-spacing:1.2px; text-transform:uppercase; color:var(--muted); margin:12px 0 6px; }
+  .seg { display:flex; gap:4px; background:#ece6dc; border-radius:9px; padding:3px; }
+  .seg button { flex:1; border:0; background:transparent; padding:7px 4px; border-radius:7px; font-size:12px; cursor:pointer; color:var(--ink); }
+  .seg button.on { background:#fff; box-shadow:0 1px 3px rgba(0,0,0,.15); font-weight:600; }
+  input[type=range] { width:100%; accent-color:var(--accent); }
+  .row { display:flex; justify-content:space-between; align-items:center; font-size:12px; }
+  .btn { display:block; width:100%; margin-top:8px; border:1px solid #d6cdbf; background:#fff; border-radius:9px; padding:8px; font-size:12.5px; cursor:pointer; color:var(--ink); }
+  .btn:hover { background:#f6f1e8; }
+  .btn.primary { background:var(--ink); color:#fff; border-color:var(--ink); }
+  .btn.primary:hover { background:#000; }
+  #hint { position:fixed; bottom:14px; left:50%; transform:translateX(-50%); background:rgba(42,39,36,.75); color:#fff;
+          font-size:12px; padding:7px 14px; border-radius:20px; z-index:5; white-space:nowrap; }
+  .room { font-size:11px; background:rgba(255,255,255,.9); border-radius:6px; padding:3px 7px; text-align:center;
+          box-shadow:0 1px 4px rgba(0,0,0,.2); pointer-events:none; line-height:1.25; }
+  .room b { display:block; font-size:11.5px; }
+  #err { position:fixed; inset:0; display:none; align-items:center; justify-content:center; text-align:center; padding:30px; font-size:15px; background:#fbf9f5; z-index:20; }
+  #panel, #hint { transition: opacity .6s; }
+  body.touring #panel, body.touring #hint { opacity:0; pointer-events:none; }
+  #tourBar { position:fixed; left:0; right:0; bottom:0; height:3px; display:none; background:rgba(255,255,255,.25); }
+  #tourBar div { height:100%; width:0; background:#fff; }
+  #tourCap { position:fixed; left:50%; bottom:22px; transform:translateX(-50%); display:none; color:#fff; font-size:13px;
+    letter-spacing:4px; text-shadow:0 1px 6px rgba(0,0,0,.6); white-space:nowrap; text-align:center; }
+  #tourCap small { display:block; margin-top:4px; font-size:10px; letter-spacing:1px; opacity:.75; }
+  body.touring #tourBar, body.touring #tourCap { display:block; }
+  #capModal { position:fixed; inset:0; display:none; align-items:center; justify-content:center; background:rgba(20,18,15,.55); z-index:15; padding:20px; }
+  #capModal.on { display:flex; }
+  #capModal .box { background:#fbf9f5; border-radius:16px; padding:20px; max-width:980px; width:100%; box-shadow:0 20px 60px rgba(0,0,0,.35); }
+  #capModal h2 { margin:0 0 12px; font-size:15px; letter-spacing:1px; }
+  #capModal .caps { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+  #capModal figure { margin:0; } #capModal img { width:100%; border-radius:8px; display:block; background:#ddd; aspect-ratio:16/9; }
+  #capModal figcaption { font-size:12px; margin-top:6px; color:var(--muted); } #capModal a { color:var(--ink); font-weight:600; }
+  #capModal .acts { display:flex; gap:10px; margin-top:14px; } #capModal .acts .btn { width:auto; padding:8px 16px; }
+  @media (max-width:640px) { #capModal .caps { grid-template-columns:1fr; } }
+  @media (max-width:640px) { #panel { width:auto; right:16px; } #hint { font-size:10.5px; } }
+</style>
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+} }
+</script>
+</head>
+<body>
+<div id="app"></div>
+<div id="panel">
+  <h1>VILLA ALBADA</h1>
+  <div class="sub">Altea (Alicante) · Modelo 3D a escala 1:1</div>
+  <div class="lbl">Vista</div>
+  <div class="seg" id="modes">
+    <button data-m="full" class="on">Completa</button>
+    <button data-m="P1">Sin cubierta</button>
+    <button data-m="PB">Planta baja</button>
+  </div>
+  <div class="lbl">Sol</div>
+  <div class="row"><span>Hora</span><b id="hourTxt">18:30</b></div>
+  <input type="range" id="hour" min="7" max="20.5" step="0.25" value="18.5">
+  <button class="btn" id="resetCam">Encuadre inicial</button>
+  <button class="btn primary" id="tourBtn">▶ Recorrido</button>
+  <button class="btn" id="capBtn">📷 Capturar 1.er y último fotograma (PNG)</button>
+  <!--__EXTRA_UI__-->
+</div>
+<div id="capModal"><div class="box">
+  <h2>Fotogramas del recorrido · 1920 × 1080</h2>
+  <div class="caps">
+    <figure><img id="capA" alt="Primer fotograma"><figcaption>Inicio (t = 0 s) · <a id="dlA" download="villa_albada_inicio.png">Descargar PNG</a></figcaption></figure>
+    <figure><img id="capB" alt="Último fotograma"><figcaption>Final (t = 10 s) · <a id="dlB" download="villa_albada_final.png">Descargar PNG</a></figcaption></figure>
+  </div>
+  <div class="acts"><button class="btn primary" id="dlBoth">Descargar los dos</button><button class="btn" id="capClose">Cerrar</button></div>
+</div></div>
+<div id="tourBar"><div></div></div>
+<div id="tourCap">VILLA ALBADA · ALTEA <small>Esc o clic para detener</small></div>
+<div id="hint">Arrastrar: girar · Rueda: zoom · Botón derecho: desplazar</div>
+<div id="err">No se ha podido cargar Three.js desde el CDN.<br>Comprueba la conexión a Internet y recarga la página.</div>
+
+<script>
+  // si el módulo no arranca (sin conexión al CDN), mostrar aviso
+  window.__ok = false;
+  setTimeout(() => { if (!window.__ok) document.getElementById('err').style.display = 'flex'; }, 8000);
+</script>
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { Sky } from 'three/addons/objects/Sky.js';
+import { CSS2DRenderer, CSS2DObject } from 'three/addons/renderers/CSS2DRenderer.js';
+window.__ok = true;
+
+// ====================================================================================
+// DATOS: generados en el Paso 1 (villa_data.json) — mismas medidas que el plano.
+// Sistema: x = Este, z = Sur (y del plano), y = altura. 1 unidad = 1 metro.
+// ====================================================================================
+const DATA = {"name":"Villa Albada","location":"Altea (Alicante) · Costa Blanca","style":"Mediterráneo contemporáneo","plot":{"w":30,"d":34,"note":"Parcela 30 × 34 m; villa a 8 m del lindero norte (calle); jardín y piscina al sur, hacia el mar"},"pool":{"r":[2,14.5,14,18.5],"depth":1.5},"floor_to_floor":3.15,"slab":0.3,"parapet":0.5,"terrace_parapet":1.0,"materials":{"render":"Revoco de cal blanco roto (#F2EEE6)","stone":"Zócalo y muro de mampostería en piedra caliza local (#CDBFA6)","wood":"Pérgola y lamas de madera de iroko (#8A5A3B)","frames":"Carpintería de aluminio bronce oscuro (#3A332C)","floor":"Pavimento de travertino claro (#E6DCCB)","roof":"Cubierta plana invertida con grava blanca"},"floors":[{"id":"PB","title":"PLANTA BAJA","level":0.0,"footprint":[0,0,16,10],"walls":[[0,0,16,0.3],[0,9.7,16,10],[0,0,0.3,10],[15.7,0,16,10],[11.7,0.3,12.0,9.7],[0.3,4.7,11.7,4.82],[12.0,4.7,15.7,4.82],[5.0,0.3,5.12,4.7],[7.0,0.3,7.12,4.7],[5.12,2.4,7.0,2.52],[12.0,2.4,15.7,2.52]],"openings":[{"type":"door_main","o":"h","a":8.2,"b":9.4,"c1":0,"c2":0.3,"swing":1,"hinge":"a","sill":0.0,"head":2.6},{"type":"window","o":"h","a":1.4,"b":3.9,"c1":0,"c2":0.3,"sill":1.05,"head":2.15},{"type":"window","o":"h","a":5.6,"b":6.5,"c1":0,"c2":0.3,"sill":1.5,"head":2.15},{"type":"sliding","o":"h","a":1.0,"b":5.0,"c1":9.7,"c2":10,"sill":0.0,"head":2.6},{"type":"sliding","o":"h","a":6.0,"b":11.0,"c1":9.7,"c2":10,"sill":0.0,"head":2.6},{"type":"sliding","o":"h","a":12.8,"b":14.9,"c1":9.7,"c2":10,"sill":0.0,"head":2.6},{"type":"window","o":"v","a":1.5,"b":3.5,"c1":0,"c2":0.3,"sill":1.05,"head":2.15},{"type":"window","o":"v","a":6.0,"b":8.5,"c1":0,"c2":0.3,"sill":0.0,"head":2.6},{"type":"door","o":"v","a":0.9,"b":1.8,"c1":15.7,"c2":16,"swing":1,"hinge":"a","sill":0.0,"head":2.1},{"type":"window","o":"v","a":3.0,"b":4.0,"c1":15.7,"c2":16,"sill":1.5,"head":2.15},{"type":"window","o":"v","a":6.2,"b":8.2,"c1":15.7,"c2":16,"sill":0.9,"head":2.4},{"type":"gap","o":"h","a":1.3,"b":3.7,"c1":4.7,"c2":4.82,"sill":0.0,"head":2.4},{"type":"gap","o":"h","a":7.6,"b":9.6,"c1":4.7,"c2":4.82,"sill":0.0,"head":2.4},{"type":"door","o":"v","a":0.9,"b":1.72,"c1":5.0,"c2":5.12,"swing":-1,"hinge":"a","sill":0.0,"head":2.1},{"type":"door","o":"v","a":3.4,"b":4.22,"c1":7.0,"c2":7.12,"swing":1,"hinge":"b","sill":0.0,"head":2.1},{"type":"door","o":"h","a":14.4,"b":15.22,"c1":4.7,"c2":4.82,"swing":-1,"hinge":"b","sill":0.0,"head":2.1},{"type":"door","o":"v","a":5.3,"b":6.12,"c1":11.7,"c2":12.0,"swing":1,"hinge":"a","sill":0.0,"head":2.1}],"rooms":[{"name":"Cocina","r":[0.3,0.3,5.0,4.7],"area":20.68},{"name":"Lavadero","r":[5.12,0.3,7.0,2.4],"wet":1,"area":3.95},{"name":"Aseo","r":[5.12,2.52,7.0,4.7],"wet":1,"area":4.1},{"name":"Vestíbulo","r":[7.12,0.3,10.5,4.7],"area":14.87},{"name":"Escalera","r":[10.5,0.3,11.7,4.7],"hide":1,"area":5.28},{"name":"Salón-comedor","r":[0.3,4.82,11.7,9.7],"area":55.63},{"name":"Instalaciones","r":[12.0,0.3,15.7,2.4],"wet":1,"area":7.77},{"name":"Baño 2","r":[12.0,2.52,15.7,4.7],"wet":1,"area":8.07},{"name":"Dormitorio 4","r":[12.0,4.82,15.7,9.7],"area":18.06}],"stair":{"r":[10.5,0.3,11.7,4.7],"risers":18,"dir":"S","label":"SUBE"},"extras":[{"kind":"porch","r":[0,10,12,13],"name":"Porche con pérgola de madera  12,00 × 3,00"}]},{"id":"P1","title":"PLANTA PRIMERA","level":3.15,"footprint":[0,0,12,10],"walls":[[0,0,12,0.3],[0,9.7,12,10],[0,0,0.3,10],[11.7,0,12,10],[3.0,0.3,3.12,4.7],[5.0,0.3,5.12,9.7],[7.0,0.3,7.12,4.7],[10.38,0.3,10.5,4.7],[0.3,4.7,5.0,4.82],[5.12,4.7,10.5,4.82],[5.12,6.02,11.7,6.14],[8.35,6.14,8.47,9.7]],"openings":[{"type":"window","o":"h","a":0.9,"b":2.4,"c1":0,"c2":0.3,"sill":1.5,"head":2.15},{"type":"window","o":"h","a":5.6,"b":6.5,"c1":0,"c2":0.3,"sill":1.5,"head":2.15},{"type":"window","o":"h","a":7.8,"b":9.8,"c1":0,"c2":0.3,"sill":0.9,"head":2.2},{"type":"window","o":"h","a":10.7,"b":11.5,"c1":0,"c2":0.3,"sill":0.3,"head":2.6},{"type":"sliding","o":"h","a":1.0,"b":4.3,"c1":9.7,"c2":10,"sill":0.0,"head":2.6},{"type":"sliding","o":"h","a":5.8,"b":7.7,"c1":9.7,"c2":10,"sill":0.0,"head":2.6},{"type":"sliding","o":"h","a":9.1,"b":11.0,"c1":9.7,"c2":10,"sill":0.0,"head":2.6},{"type":"window","o":"v","a":6.0,"b":8.5,"c1":0,"c2":0.3,"sill":0.9,"head":2.4},{"type":"window","o":"v","a":7.0,"b":8.6,"c1":11.7,"c2":12,"sill":0.9,"head":2.4},{"type":"door_glass","o":"v","a":5.0,"b":5.82,"c1":11.7,"c2":12.0,"swing":1,"hinge":"a","sill":0.0,"head":2.3},{"type":"door","o":"h","a":1.4,"b":2.22,"c1":4.7,"c2":4.82,"swing":-1,"hinge":"a","sill":0.0,"head":2.1},{"type":"door","o":"h","a":3.6,"b":4.42,"c1":4.7,"c2":4.82,"swing":-1,"hinge":"b","sill":0.0,"head":2.1},{"type":"door","o":"v","a":5.1,"b":5.92,"c1":5.0,"c2":5.12,"swing":-1,"hinge":"a","sill":0.0,"head":2.1},{"type":"door","o":"h","a":5.6,"b":6.42,"c1":4.7,"c2":4.82,"swing":-1,"hinge":"a","sill":0.0,"head":2.1},{"type":"door","o":"h","a":7.6,"b":8.42,"c1":4.7,"c2":4.82,"swing":-1,"hinge":"a","sill":0.0,"head":2.1},{"type":"door","o":"h","a":7.3,"b":8.12,"c1":6.02,"c2":6.14,"swing":1,"hinge":"b","sill":0.0,"head":2.1},{"type":"door","o":"h","a":9.4,"b":10.22,"c1":6.02,"c2":6.14,"swing":1,"hinge":"a","sill":0.0,"head":2.1}],"rooms":[{"name":"Baño principal","r":[0.3,0.3,3.0,4.7],"wet":1,"area":11.88},{"name":"Vestidor","r":[3.12,0.3,5.0,4.7],"area":8.27},{"name":"Dormitorio principal","r":[0.3,4.82,5.0,9.7],"area":22.94},{"name":"Baño 3","r":[5.12,0.3,7.0,4.7],"wet":1,"area":8.27},{"name":"Estudio","r":[7.12,0.3,10.38,4.7],"area":14.34},{"name":"Escalera","r":[10.5,0.3,11.7,4.7],"hide":1,"area":5.28},{"name":"Distribuidor","r":[5.12,4.82,11.7,6.02],"area":7.9},{"name":"Dormitorio 2","r":[5.12,6.14,8.35,9.7],"area":11.5},{"name":"Dormitorio 3","r":[8.47,6.14,11.7,9.7],"area":11.5}],"stair":{"r":[10.5,0.3,11.7,4.7],"risers":18,"dir":"N","label":"BAJA"},"extras":[{"kind":"terrace","r":[12.0,0,16,10],"name":"Terraza transitable","sub":"sobre Dormitorio 4 · 3,85 × 9,70"},{"kind":"pergola_below","r":[0,10,12,13],"name":"Pérgola del porche (en PB)"}]}]};
+const FTF = DATA.floor_to_floor;           // 3,15 m planta a planta
+const SLAB = DATA.slab;                    // 0,30 m forjado
+const HC = FTF - SLAB;                     // 2,85 m altura libre
+const TERRAIN = -0.15;
+
+// ------------------------------------------------------------------ renderer / escena
+const app = document.getElementById('app');
+const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+renderer.setSize(innerWidth, innerHeight);
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 0.55;
+app.appendChild(renderer.domElement);
+
+const labelRenderer = new CSS2DRenderer();
+labelRenderer.setSize(innerWidth, innerHeight);
+Object.assign(labelRenderer.domElement.style, { position: 'fixed', inset: '0', pointerEvents: 'none' });
+app.appendChild(labelRenderer.domElement);
+
+const scene = new THREE.Scene();
+scene.fog = new THREE.Fog(0xcfd9e0, 180, 900);
+const camera = new THREE.PerspectiveCamera(40, innerWidth / innerHeight, 0.1, 5000);
+const HOME = { pos: new THREE.Vector3(36, 20, 40), target: new THREE.Vector3(8, 2.2, 6) };
+camera.position.copy(HOME.pos);
+
+const controls = new OrbitControls(camera, renderer.domElement);
+controls.target.copy(HOME.target);
+controls.enableDamping = true;
+controls.dampingFactor = 0.08;
+controls.minDistance = 3;
+controls.maxDistance = 220;
+controls.maxPolarAngle = Math.PI * 0.495;
+
+// ------------------------------------------------------------------ utilidades
+let seed = 7;
+const rnd = () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed);
+  t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+
+function canvasTex(size, draw, metersPerTile) {
+  const c = document.createElement('canvas'); c.width = c.height = size;
+  draw(c.getContext('2d'), size);
+  const t = new THREE.CanvasTexture(c);
+  t.wrapS = t.wrapT = THREE.RepeatWrapping;
+  t.colorSpace = THREE.SRGBColorSpace;
+  t.anisotropy = renderer.capabilities.getMaxAnisotropy();
+  t.repeat.set(1 / metersPerTile, 1 / metersPerTile);
+  return t;
+}
+function noise(g, s, base, amp, n = 9000, r = 2) {
+  g.fillStyle = base; g.fillRect(0, 0, s, s);
+  for (let i = 0; i < n; i++) { const v = (rnd() - .5) * amp;
+    g.fillStyle = v > 0 ? `rgba(255,255,255,${v})` : `rgba(0,0,0,${-v})`;
+    g.fillRect(rnd() * s, rnd() * s, r * rnd() + .5, r * rnd() + .5); }
+}
+
+// ------------------------------------------------------------------ texturas procedurales
+const texRender = canvasTex(256, (g, s) => noise(g, s, '#f2eee6', 0.06, 7000, 2), 2.0);
+const texStone = canvasTex(512, (g, s) => {
+  g.fillStyle = '#8f8170'; g.fillRect(0, 0, s, s);              // mortero
+  let y = 0;
+  while (y < s) { const h = 38 + rnd() * 34; let x = -rnd() * 40;
+    while (x < s) { const w = 50 + rnd() * 80;
+      const l = 62 + rnd() * 16, hue = 32 + rnd() * 10;
+      g.fillStyle = `hsl(${hue},${18 + rnd() * 12}%,${l}%)`;
+      g.beginPath();
+      g.moveTo(x + 3 + rnd() * 5, y + 3 + rnd() * 4); g.lineTo(x + w - 3 - rnd() * 5, y + 3 + rnd() * 4);
+      g.lineTo(x + w - 3 - rnd() * 5, y + h - 3 - rnd() * 4); g.lineTo(x + 3 + rnd() * 5, y + h - 3 - rnd() * 4);
+      g.closePath(); g.fill();
+      for (let k = 0; k < 40; k++) { g.fillStyle = `rgba(0,0,0,${rnd() * .08})`; g.fillRect(x + rnd() * w, y + rnd() * h, 3, 3); }
+      x += w; }
+    y += h; }
+  // continuidad del borde (tile)
+  g.drawImage(g.canvas, 0, 0, s, 8, 0, s - 8, s, 8);
+}, 1.6);
+const texWood = canvasTex(256, (g, s) => {
+  g.fillStyle = '#8a5a3b'; g.fillRect(0, 0, s, s);
+  for (let i = 0; i < 160; i++) { const x = rnd() * s;
+    g.strokeStyle = `rgba(${rnd() > .5 ? '40,20,10' : '200,150,110'},${.05 + rnd() * .12})`;
+    g.lineWidth = .5 + rnd() * 2; g.beginPath(); g.moveTo(0, x); g.bezierCurveTo(s * .3, x + rnd() * 6 - 3, s * .6, x + rnd() * 6 - 3, s, x); g.stroke(); }
+}, 0.8);
+const texTile = canvasTex(512, (g, s) => {
+  const n = 4, cs = s / n;
+  for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) {
+    const l = 84 + rnd() * 5; g.fillStyle = `hsl(38,${22 + rnd() * 10}%,${l}%)`; g.fillRect(i * cs, j * cs, cs, cs);
+    for (let k = 0; k < 60; k++) { g.strokeStyle = `rgba(150,120,80,${rnd() * .12})`; g.lineWidth = 1;
+      const yy = j * cs + rnd() * cs; g.beginPath(); g.moveTo(i * cs, yy); g.lineTo(i * cs + cs, yy + rnd() * 6 - 3); g.stroke(); } }
+  g.strokeStyle = 'rgba(120,100,80,.45)'; g.lineWidth = 2;
+  for (let i = 0; i <= n; i++) { g.beginPath(); g.moveTo(i * cs, 0); g.lineTo(i * cs, s); g.stroke(); g.beginPath(); g.moveTo(0, i * cs); g.lineTo(s, i * cs); g.stroke(); }
+}, 2.4);
+const texLawn = canvasTex(256, (g, s) => noise(g, s, '#7f8f4e', 0.16, 14000, 2), 3);
+const texGravel = canvasTex(256, (g, s) => noise(g, s, '#d9d3c5', 0.25, 16000, 2), 1.5);
+const texGround = canvasTex(256, (g, s) => noise(g, s, '#b7a47c', 0.18, 12000, 3), 12);
+const texDeck = canvasTex(256, (g, s) => {
+  for (let i = 0; i < 8; i++) { g.fillStyle = `hsl(24,${35 + rnd() * 10}%,${36 + rnd() * 8}%)`; g.fillRect(i * 32, 0, 32, s);
+    g.fillStyle = 'rgba(0,0,0,.35)'; g.fillRect(i * 32, 0, 2, s); }
+}, 1.15);
+const texPool = canvasTex(256, (g, s) => {
+  g.fillStyle = '#9fd6df'; g.fillRect(0, 0, s, s); g.strokeStyle = 'rgba(255,255,255,.5)'; g.lineWidth = 2;
+  for (let i = 0; i <= 8; i++) { g.beginPath(); g.moveTo(i * 32, 0); g.lineTo(i * 32, s); g.stroke(); g.beginPath(); g.moveTo(0, i * 32); g.lineTo(s, i * 32); g.stroke(); }
+}, 1.0);
+
+const std = (o) => new THREE.MeshStandardMaterial(o);
+const M = {
+  render:   std({ color: 0xffffff, map: texRender, roughness: 0.92 }),
+  stone:    std({ color: 0xffffff, map: texStone, roughness: 1.0 }),
+  wood:     std({ color: 0xffffff, map: texWood, roughness: 0.75 }),
+  frame:    std({ color: 0x3a332c, roughness: 0.45, metalness: 0.5 }),
+  glass:    new THREE.MeshPhysicalMaterial({ color: 0x9fbccb, roughness: 0.04, metalness: 0.1, transparent: true, opacity: 0.38,
+                                             envMapIntensity: 2.2, side: THREE.DoubleSide, depthWrite: false }),
+  floor:    std({ color: 0xffffff, map: texTile, roughness: 0.55 }),
+  door:     std({ color: 0xf5f2ec, roughness: 0.6 }),
+  gravel:   std({ color: 0xffffff, map: texGravel, roughness: 1 }),
+  lawn:     std({ color: 0xffffff, map: texLawn, roughness: 1 }),
+  ground:   std({ color: 0xffffff, map: texGround, roughness: 1 }),
+  deck:     std({ color: 0xffffff, map: texDeck, roughness: 0.8 }),
+  pool:     std({ color: 0xffffff, map: texPool, roughness: 0.4 }),
+  water:    new THREE.MeshPhysicalMaterial({ color: 0x2aa3c2, roughness: 0.05, transparent: true, opacity: 0.72, envMapIntensity: 1.5 }),
+  coping:   std({ color: 0xece5d7, roughness: 0.8 }),
+  sea:      std({ color: 0x1f6f93, roughness: 0.25, metalness: 0.1 }),
+  hill:     std({ color: 0x8c8a6f, roughness: 1, flatShading: true }),
+  olive:    std({ color: 0x7c8a5c, roughness: 1, flatShading: true }),
+  cypress:  std({ color: 0x3c4a2c, roughness: 1, flatShading: true }),
+  trunk:    std({ color: 0x5b4a3a, roughness: 1 }),
+  shrub:    std({ color: 0x8b8f62, roughness: 1, flatShading: true }),
+  lavender: std({ color: 0x8c7bb0, roughness: 1, flatShading: true }),
+};
+
+// Caja con UV en metros (las texturas mantienen su escala real en cualquier tamaño)
+function boxGeo(w, h, d) {
+  const g = new THREE.BoxGeometry(w, h, d), uv = g.attributes.uv;
+  const dims = [[d, h], [d, h], [w, d], [w, d], [w, h], [w, h]];
+  for (let f = 0; f < 6; f++) for (let i = 0; i < 4; i++) { const k = f * 4 + i; uv.setXY(k, uv.getX(k) * dims[f][0], uv.getY(k) * dims[f][1]); }
+  return g;
+}
+function box(x1, x2, y1, y2, z1, z2, mat, parent, shadow = true) {
+  const m = new THREE.Mesh(boxGeo(Math.abs(x2 - x1), Math.abs(y2 - y1), Math.abs(z2 - z1)), mat);
+  m.position.set((x1 + x2) / 2, (y1 + y2) / 2, (z1 + z2) / 2);
+  m.castShadow = shadow; m.receiveShadow = true;
+  parent.add(m); return m;
+}
+// Polígono horizontal (plano x-z) con agujeros: rect = [x1, z1, x2, z2]
+function rectPath(r, P = THREE.Shape) { const s = new P();
+  s.moveTo(r[0], -r[1]); s.lineTo(r[2], -r[1]); s.lineTo(r[2], -r[3]); s.lineTo(r[0], -r[3]); s.closePath(); return s; }
+function flat(r, holes, y, mat, parent) {
+  const sh = rectPath(r); holes.forEach(h => sh.holes.push(rectPath(h, THREE.Path)));
+  const g = new THREE.ShapeGeometry(sh); g.rotateX(-Math.PI / 2);
+  const m = new THREE.Mesh(g, mat); m.position.y = y; m.receiveShadow = true; parent.add(m); return m;
+}
+function slab(r, holes, y0, y1, mat, parent) {
+  const sh = rectPath(r); holes.forEach(h => sh.holes.push(rectPath(h, THREE.Path)));
+  const g = new THREE.ExtrudeGeometry(sh, { depth: y1 - y0, bevelEnabled: false }); g.rotateX(-Math.PI / 2);
+  const m = new THREE.Mesh(g, mat); m.position.y = y0; m.castShadow = m.receiveShadow = true; parent.add(m); return m;
+}
+
+// ------------------------------------------------------------------ EDIFICIO
+const groups = { site: new THREE.Group(), PB: new THREE.Group(), P1: new THREE.Group(), roof: new THREE.Group() };
+Object.values(groups).forEach(g => scene.add(g));
+const labels = { PB: [], P1: [] };
+const EPS = 1e-6;
+
+function buildFloor(F) {
+  const base = F.level, grp = groups[F.id], fp = F.footprint;
+  const isExt = w => w[0] <= fp[0] + EPS || w[2] >= fp[2] - EPS || w[1] <= fp[1] + EPS || w[3] >= fp[3] - EPS;
+
+  for (const w of F.walls) {
+    const horiz = (w[2] - w[0]) >= (w[3] - w[1]);
+    const ext = isExt(w);
+    const ops = F.openings.filter(op => op.o === (horiz ? 'h' : 'v') &&
+      (horiz ? (op.c1 >= w[1] - EPS && op.c2 <= w[3] + EPS && op.a >= w[0] - EPS && op.b <= w[2] + EPS)
+             : (op.c1 >= w[0] - EPS && op.c2 <= w[2] + EPS && op.a >= w[1] - EPS && op.b <= w[3] + EPS)))
+      .sort((p, q) => p.a - q.a);
+    const s0 = horiz ? w[0] : w[1], s1 = horiz ? w[2] : w[3];
+    const matFor = (a, b) => {
+      // ala este de PB (dormitorio de invitados) revestida de mampostería de piedra local
+      if (F.id === 'PB' && ext && (horiz ? (a + b) / 2 > 12 : w[0] >= 15.7 - EPS)) return M.stone;
+      return M.render;
+    };
+    const seg = (a, b, h0, h1) => {
+      if (b - a < 0.005 || h1 - h0 < 0.005) return;
+      // el revestimiento de piedra del ala este empieza exactamente en x = 12,00
+      if (F.id === 'PB' && ext && horiz && a < 12 - EPS && b > 12 + EPS) { seg(a, 12, h0, h1); seg(12, b, h0, h1); return; }
+      if (horiz) box(a, b, base + h0, base + h1, w[1], w[3], matFor(a, b), grp);
+      else box(w[0], w[2], base + h0, base + h1, a, b, matFor(a, b), grp);
+    };
+    let cur = s0;
+    for (const op of ops) {
+      seg(cur, op.a, 0, HC);
+      if (op.sill > 0) seg(op.a, op.b, 0, op.sill);
+      if (op.head < HC) seg(op.a, op.b, op.head, HC);
+      fillOpening(op, base, grp, ext);
+      cur = op.b;
+    }
+    seg(cur, s1, 0, HC);
+  }
+
+  // etiquetas de estancias (visibles en las vistas seccionadas)
+  for (const rm of F.rooms) {
+    if (rm.name === 'Escalera') continue;
+    const r = rm.r, el = document.createElement('div'); el.className = 'room';
+    el.innerHTML = `<b>${rm.name}</b>${rm.area.toFixed(2).replace('.', ',')} m²`;
+    const o = new CSS2DObject(el); o.position.set((r[0] + r[2]) / 2, base + 0.4, (r[1] + r[3]) / 2);
+    o.visible = false; scene.add(o); labels[F.id].push(o);
+  }
+}
+
+// Carpinterías, vidrios y puertas
+function fillOpening(op, base, grp, ext) {
+  const { o, a, b, c1, c2, sill, head } = op;
+  const cm = (c1 + c2) / 2, ft = 0.06, fd = 0.09;
+  // helper: caja en coordenadas (along, height, across) -> mundo
+  const B = (s0, s1, h0, h1, t0, t1, mat, shadow = true) =>
+    o === 'h' ? box(s0, s1, base + h0, base + h1, t0, t1, mat, grp, shadow)
+              : box(t0, t1, base + h0, base + h1, s0, s1, mat, grp, shadow);
+  const frame = (h0) => {
+    B(a, b, head - ft, head, cm - fd / 2, cm + fd / 2, M.frame);
+    if (h0 > 0 || op.type !== 'door_main') B(a, b, h0, h0 + ft, cm - fd / 2, cm + fd / 2, M.frame);
+    B(a, a + ft, h0, head, cm - fd / 2, cm + fd / 2, M.frame);
+    B(b - ft, b, h0, head, cm - fd / 2, cm + fd / 2, M.frame);
+  };
+  if (op.type === 'window') {
+    frame(sill);
+    B(a + ft, b - ft, sill + ft, head - ft, cm - 0.01, cm + 0.01, M.glass, false);
+    if (ext && sill > 0.3) {             // vierteaguas de piedra
+      const out = c1 < 0.01 ? [c1 - 0.04, c1 + 0.12] : [c2 - 0.12, c2 + 0.04];
+      B(a - 0.03, b + 0.03, sill - 0.04, sill, out[0], out[1], M.coping);
+    }
+  } else if (op.type === 'sliding') {
+    frame(0);
+    const mid = (a + b) / 2;
+    B(mid - 0.035, mid + 0.035, 0, head, cm - fd / 2, cm + fd / 2, M.frame);
+    B(a + ft, mid + 0.03, ft, head - ft, cm - 0.03, cm - 0.01, M.glass, false);
+    B(mid - 0.03, b - ft, ft, head - ft, cm + 0.01, cm + 0.03, M.glass, false);
+  } else if (op.type === 'door_glass') {
+    frame(0);
+    B(a + ft, b - ft, ft, head - ft, cm - 0.01, cm + 0.01, M.glass, false);
+  } else if (op.type === 'door_main' || (op.type === 'door' && ext)) {
+    // puerta exterior cerrada (pivotante de iroko en la entrada)
+    frame(0);
+    B(a + ft, b - ft, 0, head - ft, cm - 0.035, cm + 0.035, M.wood);
+    const hx = op.type === 'door_main' ? b - 0.25 : b - 0.15;
+    const outSide = c1 < 0.01 ? cm - 0.07 : cm + 0.07;
+    B(hx - 0.02, hx + 0.02, 0.6, op.type === 'door_main' ? 1.9 : 1.15, outSide - 0.02, outSide + 0.02, M.frame);
+  } else if (op.type === 'door') {
+    // puerta interior abierta 90°, tal como se dibuja en el plano
+    const w = b - a, t = 0.04, hinge = op.hinge === 'a' ? a : b;
+    const face = op.swing > 0 ? c2 : c1;
+    const s0 = op.hinge === 'a' ? hinge : hinge - t, s1 = s0 + t;
+    const t0 = Math.min(face, face + op.swing * w), t1 = Math.max(face, face + op.swing * w);
+    B(s0, s1, 0, head, t0, t1, M.door);
+  }
+}
+
+DATA.floors.forEach(buildFloor);
+
+// --- forjados, suelos, cubierta
+const STAIR = DATA.floors[0].stair.r;                      // [10.50, 0.30, 11.70, 4.70]
+const stairHole = [STAIR[0], STAIR[1], STAIR[2], STAIR[3]];
+// zócalo/cimentación de piedra
+box(-0.08, 16.08, -0.6, -0.01, -0.08, 10.08, M.stone, groups.PB);
+flat([0.3, 0.3, 15.7, 9.7], [], 0.002, M.floor, groups.PB);
+// forjado PB/P1 (con hueco de escalera) — pertenece a la planta primera
+slab([0, 0, 16, 10], [stairHole], HC, FTF, M.render, groups.P1);
+flat([0.3, 0.3, 11.7, 9.7], [stairHole], FTF + 0.002, M.floor, groups.P1);
+flat([12.0, 0.15, 15.85, 9.85], [], FTF + 0.003, M.floor, groups.P1);                // terraza
+// petos de la terraza (piedra, 1,00 m)
+const TP = DATA.terrace_parapet;
+box(15.85, 16, FTF, FTF + TP, 0, 10, M.stone, groups.P1);
+box(12, 15.85, FTF, FTF + TP, 0, 0.15, M.stone, groups.P1);
+box(12, 15.85, FTF, FTF + TP, 9.85, 10, M.stone, groups.P1);
+// cubierta plana + peto 0,50 m + grava
+const R0 = FTF + HC;                                       // 6,00
+slab([0, 0, 12, 10], [], R0, R0 + SLAB, M.render, groups.roof);
+const PAR = DATA.parapet;
+box(0, 12, R0 + SLAB, R0 + SLAB + PAR, 0, 0.3, M.render, groups.roof);
+box(0, 12, R0 + SLAB, R0 + SLAB + PAR, 9.7, 10, M.render, groups.roof);
+box(0, 0.3, R0 + SLAB, R0 + SLAB + PAR, 0.3, 9.7, M.render, groups.roof);
+box(11.7, 12, R0 + SLAB, R0 + SLAB + PAR, 0.3, 9.7, M.render, groups.roof);
+flat([0.3, 0.3, 11.7, 9.7], [], R0 + SLAB + 0.05, M.gravel, groups.roof);
+// remate (albardilla) del peto
+for (const [x1, x2, z1, z2] of [[-0.03, 12.03, -0.03, 0.33], [-0.03, 12.03, 9.67, 10.03], [-0.03, 0.33, 0.33, 9.67], [11.67, 12.03, 0.33, 9.67]])
+  box(x1, x2, R0 + SLAB + PAR, R0 + SLAB + PAR + 0.04, z1, z2, M.coping, groups.roof);
+
+// --- escalera: 18 tabicas de 17,5 cm, 17 huellas (de norte a sur)
+{
+  const st = DATA.floors[0].stair, r = st.r, n = st.risers, rise = FTF / n, tread = (r[3] - r[1]) / (n - 1);
+  for (let i = 0; i < n - 1; i++)
+    box(r[0], r[2], 0, (i + 1) * rise, r[1] + i * tread, r[1] + (i + 1) * tread, M.floor, groups.PB);
+  // pasamanos de acero bronce en el lado abierto al vestíbulo
+  const p0 = new THREE.Vector3(r[0] + 0.04, 0.95, r[1]), p1 = new THREE.Vector3(r[0] + 0.04, (n - 1) * rise + 0.95, r[3]);
+  const len = p0.distanceTo(p1), rail = new THREE.Mesh(new THREE.CylinderGeometry(0.022, 0.022, len, 10), M.frame);
+  rail.position.copy(p0).add(p1).multiplyScalar(0.5);
+  rail.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), p1.clone().sub(p0).normalize());
+  rail.castShadow = true; groups.PB.add(rail);
+  for (let i = 0; i <= 6; i++) { const z = r[1] + 0.15 + i * (r[3] - r[1] - 0.3) / 6, h = ((z - r[1]) / tread) * rise;
+    box(r[0] + 0.03, r[0] + 0.05, h, h + 0.95, z - 0.01, z + 0.01, M.frame, groups.PB); }
+}
+
+// ------------------------------------------------------------------ PARCELA
+const S = groups.site;
+const pool = DATA.pool.r;                                   // [2, 14.5, 14, 18.5]
+const poolOuter = [pool[0] - 0.35, pool[1] - 0.35, pool[2] + 0.35, pool[3] + 0.35];
+// terreno exterior (ladera) y mar al sur
+{
+  // terreno exterior con hueco donde va la parcela (para no tapar la piscina)
+  flat([-1192, -1200, 1208, 60], [[-7, -8, 23, 26]], -0.25, M.ground, S);
+  const sea = new THREE.Mesh(new THREE.PlaneGeometry(4000, 2000).rotateX(-Math.PI / 2), M.sea);
+  sea.position.set(8, -2.5, 60 + 1000); S.add(sea);
+  // acantilado suave entre parcela y mar
+  const cliff = new THREE.Mesh(new THREE.PlaneGeometry(2400, 6).rotateX(-0.6), M.ground);
+  cliff.position.set(8, -1.4, 61.2); S.add(cliff);
+}
+// montañas al norte (Sierra de Bernia, figurada)
+for (let i = 0; i < 9; i++) {
+  const h = 60 + rnd() * 120, r = 120 + rnd() * 160;
+  const m = new THREE.Mesh(new THREE.ConeGeometry(r, h, 7, 1), M.hill);
+  m.position.set(-500 + i * 130 + rnd() * 60, h / 2 - 2, -380 - rnd() * 200); S.add(m);
+}
+// parcela 30 × 34 m (césped) con hueco de piscina
+const PLOT = [-7, -8, 23, 26];
+flat(PLOT, [pool], TERRAIN, M.lawn, S);
+// playa de piscina en travertino
+flat([-1, 13, 17, 21.5], [poolOuter], TERRAIN + 0.012, M.floor, S);
+// coronación de piscina
+box(poolOuter[0], poolOuter[2], TERRAIN, TERRAIN + 0.05, poolOuter[1], pool[1], M.coping, S);
+box(poolOuter[0], poolOuter[2], TERRAIN, TERRAIN + 0.05, pool[3], poolOuter[3], M.coping, S);
+box(poolOuter[0], pool[0], TERRAIN, TERRAIN + 0.05, pool[1], pool[3], M.coping, S);
+box(pool[2], poolOuter[2], TERRAIN, TERRAIN + 0.05, pool[1], pool[3], M.coping, S);
+// vaso
+const PD = DATA.pool.depth;
+box(pool[0], pool[2], TERRAIN - PD - 0.1, TERRAIN - PD, pool[1], pool[3], M.pool, S);
+box(pool[0] - 0.1, pool[0], TERRAIN - PD, TERRAIN, pool[1], pool[3], M.pool, S);
+box(pool[2], pool[2] + 0.1, TERRAIN - PD, TERRAIN, pool[1], pool[3], M.pool, S);
+box(pool[0], pool[2], TERRAIN - PD, TERRAIN, pool[1] - 0.1, pool[1], M.pool, S);
+box(pool[0], pool[2], TERRAIN - PD, TERRAIN, pool[3], pool[3] + 0.1, M.pool, S);
+flat(pool, [], TERRAIN - 0.12, M.water, S);
+// camino de grava desde la cancela hasta la entrada
+flat([7.6, -8, 10.0, 0], [], TERRAIN + 0.01, M.gravel, S);
+// porche: tarima + pérgola de iroko (12,00 × 3,00)
+box(0, 12, TERRAIN, 0, 10, 13, M.deck, S);
+for (const x of [0.075, 6, 11.925]) box(x - 0.075, x + 0.075, 0, HC, 12.85, 13, M.wood, S);
+box(0, 12, HC - 0.25, HC, 12.85, 13, M.wood, S);
+box(0, 12, HC - 0.25, HC, 10.0, 10.12, M.wood, S);
+for (let i = 0; i <= 12; i++) { const x0 = Math.max(0, i - 0.04), x1 = Math.min(12, i + 0.04); box(x0, x1, HC - 0.22, HC, 10.12, 12.85, M.wood, S); }
+for (let z = 10.15; z < 12.9; z += 0.2) box(0, 12, HC, HC + 0.05, z, z + 0.07, M.wood, S);
+// muros de lindero en mampostería (cancela al norte, frente a la entrada)
+const WALLH = 1.2;
+box(-7.2, 7.8, TERRAIN, WALLH, -8.2, -7.8, M.stone, S);
+box(10.0, 23.2, TERRAIN, WALLH, -8.2, -7.8, M.stone, S);
+box(-7.2, -6.8, TERRAIN, WALLH, -7.8, 26.2, M.stone, S);
+box(22.8, 23.2, TERRAIN, WALLH, -7.8, 26.2, M.stone, S);
+box(-6.8, 22.8, TERRAIN, 0.6, 25.8, 26.2, M.stone, S);
+box(7.5, 7.8, TERRAIN, 1.6, -8.25, -7.75, M.render, S); box(10.0, 10.3, TERRAIN, 1.6, -8.25, -7.75, M.render, S);
+
+// vegetación mediterránea
+function olive(x, z, s = 1) {
+  const g = new THREE.Group();
+  const tr = new THREE.Mesh(new THREE.CylinderGeometry(0.12 * s, 0.22 * s, 1.6 * s, 7), M.trunk);
+  tr.position.y = 0.8 * s; tr.rotation.z = (rnd() - .5) * .3; tr.castShadow = true; g.add(tr);
+  for (let i = 0; i < 6; i++) {
+    const c = new THREE.Mesh(new THREE.IcosahedronGeometry((0.8 + rnd() * .5) * s, 1), M.olive);
+    c.position.set((rnd() - .5) * 2 * s, (1.9 + rnd() * .9) * s, (rnd() - .5) * 2 * s);
+    c.scale.y = 0.7; c.castShadow = true; c.receiveShadow = true; g.add(c);
+  }
+  g.position.set(x, TERRAIN, z); S.add(g);
+}
+function cypress(x, z, h = 7) {
+  const c = new THREE.Mesh(new THREE.ConeGeometry(0.65, h, 8, 3), M.cypress);
+  c.position.set(x, TERRAIN + h / 2 + 0.3, z); c.castShadow = true; S.add(c);
+  const t = new THREE.Mesh(new THREE.CylinderGeometry(0.1, 0.12, 0.6, 6), M.trunk); t.position.set(x, TERRAIN + 0.3, z); S.add(t);
+}
+function bush(x, z, r = 0.5, mat = M.shrub) {
+  const b = new THREE.Mesh(new THREE.IcosahedronGeometry(r, 1), mat);
+  b.position.set(x, TERRAIN + r * 0.6, z); b.scale.y = 0.7; b.castShadow = true; S.add(b);
+}
+for (let z = -6; z <= 24; z += 4.5) { cypress(-5.8, z, 6.5 + rnd() * 2); cypress(21.8, z, 6.5 + rnd() * 2); }
+[[-3, 3, 1.1], [19.5, -4, 1.2], [19.2, 15, 1], [-3.2, 17.5, 1.15], [3, 24, 0.9], [16.5, 23.5, 1], [3.5, -5, 1.05], [14, -5.2, 0.95]]
+  .forEach(([x, z, s]) => olive(x, z, s));
+for (let x = 0.5; x < 7.4; x += 0.7) { bush(x, -0.8, 0.35, M.lavender); }
+for (let x = 10.3; x < 15.7; x += 0.7) { bush(x, -0.8, 0.35, M.lavender); }
+for (let i = 0; i < 14; i++) bush(-4 + rnd() * 2, -5 + rnd() * 28, 0.4 + rnd() * .4);
+for (let i = 0; i < 14; i++) bush(18.5 + rnd() * 3, -5 + rnd() * 28, 0.4 + rnd() * .4);
+
+// ------------------------------------------------------------------ CIELO Y SOL
+const sky = new Sky(); sky.scale.setScalar(4500); scene.add(sky);
+const skyScene = new THREE.Scene(); const sky2 = new Sky(); sky2.material = sky.material; sky2.scale.setScalar(4500); skyScene.add(sky2);
+Object.assign(sky.material.uniforms, {});
+sky.material.uniforms.turbidity.value = 5;
+sky.material.uniforms.rayleigh.value = 1.4;
+sky.material.uniforms.mieCoefficient.value = 0.004;
+sky.material.uniforms.mieDirectionalG.value = 0.8;
+
+const hemi = new THREE.HemisphereLight(0xdbe8f5, 0x8a7a5c, 0.9); scene.add(hemi);
+const sun = new THREE.DirectionalLight(0xffffff, 3.2);
+sun.castShadow = true;
+sun.shadow.mapSize.set(4096, 4096);
+Object.assign(sun.shadow.camera, { left: -30, right: 30, top: 30, bottom: -30, near: 1, far: 260 });
+sun.shadow.bias = -0.0004; sun.shadow.normalBias = 0.03;
+const sunTarget = new THREE.Object3D(); sunTarget.position.set(8, 0, 9); scene.add(sunTarget); sun.target = sunTarget;
+scene.add(sun);
+
+const pmrem = new THREE.PMREMGenerator(renderer);
+let envRT = null, envTimer = null;
+function updateEnv() { if (envRT) envRT.dispose(); envRT = pmrem.fromScene(skyScene); scene.environment = envRT.texture; }
+
+function setHour(h) {
+  // Modelo solar simplificado (verano, latitud 38,6° N): salida ~ 7h por el ENE, puesta ~ 21h por el ONO
+  const t = THREE.MathUtils.clamp((h - 6.8) / 14.4, 0, 1);
+  const el = THREE.MathUtils.degToRad(Math.max(1.5, 72 * Math.sin(Math.PI * t)));
+  const az = THREE.MathUtils.degToRad(62 + 236 * t);          // desde el norte, sentido horario
+  const dir = new THREE.Vector3(Math.sin(az) * Math.cos(el), Math.sin(el), -Math.cos(az) * Math.cos(el));
+  sun.position.copy(sunTarget.position).addScaledVector(dir, 120);
+  sky.material.uniforms.sunPosition.value.copy(dir);
+  const k = THREE.MathUtils.clamp(Math.sin(el) / Math.sin(THREE.MathUtils.degToRad(40)), 0, 1);
+  sun.color.set(0xffa766).lerp(new THREE.Color(0xfff4e2), k);
+  sun.intensity = 1.2 + 2.4 * k;
+  hemi.intensity = 0.45 + 0.55 * k;
+  renderer.toneMappingExposure = 0.42 + 0.18 * (1 - k);
+  const hh = Math.floor(h), mm = Math.round((h - hh) * 60);
+  document.getElementById('hourTxt').textContent = `${hh}:${String(mm).padStart(2, '0')}`;
+  clearTimeout(envTimer); envTimer = setTimeout(updateEnv, 60);
+}
+const hourInput = document.getElementById('hour');
+hourInput.addEventListener('input', () => setHour(+hourInput.value));
+setHour(+hourInput.value);
+updateEnv();
+
+// ------------------------------------------------------------------ MODOS DE VISTA
+let mode = 'full';
+function setMode(m) {
+  mode = m;
+  groups.roof.visible = m === 'full';
+  groups.P1.visible = m !== 'PB';
+  labels.PB.forEach(l => l.visible = m === 'PB');
+  labels.P1.forEach(l => l.visible = m === 'P1');
+  document.querySelectorAll('#modes button').forEach(b => b.classList.toggle('on', b.dataset.m === m));
+}
+document.querySelectorAll('#modes button').forEach(b => b.addEventListener('click', () => setMode(b.dataset.m)));
+document.getElementById('resetCam').addEventListener('click', () => { camera.position.copy(HOME.pos); controls.target.copy(HOME.target); });
+
+// ------------------------------------------------------------------ BUCLE
+addEventListener('resize', () => {
+  camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix();
+  renderer.setSize(innerWidth, innerHeight); labelRenderer.setSize(innerWidth, innerHeight);
+});
+const hooks = [];             // ganchos para pasos siguientes (recorrido, capturas…)
+const clock = new THREE.Clock();
+renderer.setAnimationLoop(() => {
+  const dt = clock.getDelta();
+  for (const h of hooks) h(dt);
+  controls.update();
+  renderer.render(scene, camera);
+  labelRenderer.render(scene, camera);
+});
+window.VILLA = { THREE, scene, camera, controls, renderer, groups, setMode, setHour, hooks, DATA };
+{
+  const p = new URLSearchParams(location.hash.slice(1));
+  if (p.get('mode')) setMode(p.get('mode'));
+  if (p.get('h')) { hourInput.value = p.get('h'); setHour(+p.get('h')); }
+  if (p.get('cam')) camera.position.fromArray(p.get('cam').split(',').map(Number));
+  if (p.get('t')) controls.target.fromArray(p.get('t').split(',').map(Number));
+}
+// ------------------------------------------------------------------ PASO 3 · RECORRIDO CINEMATOGRÁFICO
+// Vuelo de 10 s: arranca en aérea alta sobre el mar (suroeste), rodea la casa 230° por el sur y el este
+// mientras desciende, y aterriza a 1,65 m de altura (ojo humano) frente a la cancela, alineado con la
+// puerta principal. Ángulo, radio, altura y punto de mira usan curvas de suavizado distintas para que
+// la cámara nunca arranque ni frene de golpe (velocidad y aceleración nulas en los extremos).
+const TOUR = (() => {
+  const door = DATA.floors[0].openings.find(o => o.type === 'door_main');
+  const doorX = door ? (door.a + door.b) / 2 : 8.8;
+  const EYE = TERRAIN + 1.65;
+  const P = {
+    dur: 10,
+    th0: THREE.MathUtils.degToRad(-50), th1: Math.PI,        // 0 = sur (+z), 90° = este, 180° = norte
+    r0: 72, r1: 15,                                         // radio de giro (m); termina a 15 m de la puerta
+    h0: 42, h1: EYE,                                        // altura de cámara (m)
+    c0: new THREE.Vector3(8, 0, 5), c1: new THREE.Vector3(doorX, 0, 0),   // centro de giro
+    t0: new THREE.Vector3(8, 2.5, 5),                     // mira inicial: centro de la casa
+    look: 30,                                             // al inicio la mira se adelanta 30 m (enseña el horizonte)
+    t1: new THREE.Vector3(doorX, EYE + 15 * Math.tan(THREE.MathUtils.degToRad(5)), 0)  // mira 5° hacia arriba
+  };
+  const smoother = t => t * t * t * (t * (t * 6 - 15) + 10);           // easeInOut de 5º grado
+  const sine = t => 0.5 - 0.5 * Math.cos(Math.PI * t);
+  const L = THREE.MathUtils.lerp;
+  const c = new THREE.Vector3();
+  function poseAt(t, pos = new THREE.Vector3(), tgt = new THREE.Vector3()) {
+    t = THREE.MathUtils.clamp(t, 0, 1);
+    const s = smoother(t), sa = (sine(t) + s) / 2;
+    const th = L(P.th0, P.th1, sa);
+    const r = P.r1 + (P.r0 - P.r1) * Math.pow(1 - s, 1.5);
+    const h = P.h1 + (P.h0 - P.h1) * (1 - Math.pow(s, 2.5));
+    c.lerpVectors(P.c0, P.c1, s);
+    pos.set(c.x + Math.sin(th) * r, h, c.z + Math.cos(th) * r);
+    tgt.lerpVectors(P.t0, P.t1, smoother(Math.min(1, t * 1.08)));
+    // adelanto de la mira en la dirección cámara→casa, que se desvanece suavemente: la casa nunca sale de cuadro
+    const k = P.look * Math.pow(1 - s, 4), dx = tgt.x - pos.x, dz = tgt.z - pos.z, d = Math.hypot(dx, dz) || 1;
+    tgt.x += dx / d * k; tgt.z += dz / d * k; tgt.y -= k * 0.1;
+    return { pos, tgt };
+  }
+  // la vista final mira 5° hacia arriba: abrimos un poco el límite de OrbitControls para que no la recorte
+  controls.maxPolarAngle = Math.PI * 0.53;
+
+  const btn = document.getElementById('tourBtn'), bar = document.querySelector('#tourBar div');
+  let playing = false, time = 0, saved = null, onEnd = null;
+  function apply(t) { const { pos, tgt } = poseAt(t, camera.position, controls.target); camera.lookAt(tgt); }
+  function play(cb) {
+    if (playing) return stop();
+    setMode('full');
+    saved = { damp: controls.enableDamping };
+    controls.enableDamping = false; controls.enabled = false;
+    playing = true; time = 0; onEnd = cb || null;
+    document.body.classList.add('touring'); btn.textContent = '■ Detener recorrido';
+    apply(0);
+  }
+  function stop() {
+    if (!playing) return;
+    playing = false;
+    controls.enabled = true; controls.enableDamping = saved.damp;
+    document.body.classList.remove('touring'); btn.textContent = '▶ Recorrido'; bar.style.width = '0';
+    const cb = onEnd; onEnd = null; if (cb) cb();
+  }
+  hooks.push(dt => {
+    if (!playing) return;
+    time += Math.min(dt, 0.1);                 // evita saltos si la pestaña se queda en segundo plano
+    const t = time / P.dur;
+    apply(t); bar.style.width = (Math.min(1, t) * 100) + '%';
+    if (t >= 1) stop();
+  });
+  btn.addEventListener('click', () => play());
+  addEventListener('keydown', e => { if (e.key === 'Escape') stop(); });
+  renderer.domElement.addEventListener('pointerdown', () => stop());
+  return { play, stop, poseAt, apply, get playing() { return playing; }, duration: P.dur };
+})();
+VILLA.tour = TOUR;
+if (new URLSearchParams(location.hash.slice(1)).has('tour')) {   // #tour=0.5 → pose fija (pruebas/capturas)
+  const v = new URLSearchParams(location.hash.slice(1)).get('tour');
+  if (v === 'play') TOUR.play(); else { controls.enableDamping = false; TOUR.apply(+v); }
+}
+// ------------------------------------------------------------------ PASO 4 · CAPTURA DEL PRIMER Y ÚLTIMO FOTOGRAMA
+// Renderiza las poses exactas t=0 y t=1 del recorrido a 1920×1080 (16:9), sin interfaz ni etiquetas,
+// con la hora de sol que tenga el deslizador. El tamaño de la ventana no afecta al encuadre.
+const CAPTURE = (() => {
+  const W = 1920, H = 1080;
+  function shoot(t) {
+    const sz = renderer.getSize(new THREE.Vector2()), pr = renderer.getPixelRatio();
+    const keep = { pos: camera.position.clone(), tgt: controls.target.clone(), aspect: camera.aspect, mode };
+    if (TOUR.playing) TOUR.stop();
+    setMode('full');
+    renderer.setPixelRatio(1); renderer.setSize(W, H, false);
+    camera.aspect = W / H; camera.updateProjectionMatrix();
+    TOUR.apply(t);
+    renderer.render(scene, camera); renderer.render(scene, camera);   // 2 pasadas: sombras y entorno asentados
+    const url = renderer.domElement.toDataURL('image/png');
+    renderer.setPixelRatio(pr); renderer.setSize(sz.x, sz.y, false);
+    camera.aspect = keep.aspect; camera.updateProjectionMatrix();
+    camera.position.copy(keep.pos); controls.target.copy(keep.tgt); camera.lookAt(keep.tgt);
+    setMode(keep.mode);
+    return url;
+  }
+  const modal = document.getElementById('capModal');
+  function run() {
+    const a = shoot(0), b = shoot(1);
+    document.getElementById('capA').src = a; document.getElementById('dlA').href = a;
+    document.getElementById('capB').src = b; document.getElementById('dlB').href = b;
+    modal.classList.add('on');
+    return { start: a, end: b };
+  }
+  document.getElementById('capBtn').addEventListener('click', run);
+  document.getElementById('capClose').addEventListener('click', () => modal.classList.remove('on'));
+  modal.addEventListener('click', e => { if (e.target === modal) modal.classList.remove('on'); });
+  document.getElementById('dlBoth').addEventListener('click', () => {
+    document.getElementById('dlA').click();
+    setTimeout(() => document.getElementById('dlB').click(), 400);
+  });
+  return { shoot, run };
+})();
+VILLA.capture = CAPTURE;
+{ const v = new URLSearchParams(location.hash.slice(1)).get('capture');   // #capture o #capture=0.6 (pose intermedia)
+  if (v !== null) setTimeout(() => {
+    if (v === '') return CAPTURE.run();
+    const u = CAPTURE.shoot(+v);
+    document.getElementById('capA').src = u; document.getElementById('dlA').href = u;
+    document.getElementById('dlA').download = 'villa_albada_t' + v + '.png';
+    document.getElementById('capModal').classList.add('on');
+  }, 1500); }
+/*__EXTRA_JS__*/
+</script>
+</body>
+</html>

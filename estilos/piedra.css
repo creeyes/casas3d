@@ -1,0 +1,21 @@
+/* ESTILO «piedra» · cálido, serif editorial, noche y papel.
+   Usado en: villa-albada. Pide: portada centro + textos lados. */
+@import url('https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,300;6..72,400;6..72,500&family=Inter:wght@300;400;500&display=swap');
+
+:root {
+  --oscuro: #121110;
+  --claro: #f3efe7;
+  --tinta: #1a1714;
+  --acento: #c9a46a;
+  --apagado: #8b8478;
+  --linea: #e4ddd0;
+  --tarjeta: #ffffff;
+  --display: 'Newsreader', Georgia, serif;
+  --texto: 'Inter', system-ui, sans-serif;
+  --peso-display: 300;
+  --track-display: -0.015em;
+}
+.cab h2, .detalle h2, .plano h3 { font-weight: 400; }
+.plano li::before { content: '—'; color: var(--acento); margin-right: 10px; }
+.portada .ante { color: #e6c896; }
+.pausa { background: radial-gradient(ellipse at 50% 120%, #2a241c 0%, var(--oscuro) 60%); }

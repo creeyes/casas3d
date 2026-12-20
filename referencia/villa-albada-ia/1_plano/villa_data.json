@@ -1,0 +1,818 @@
+{
+ "name": "Villa Albada",
+ "location": "Altea (Alicante) · Costa Blanca",
+ "style": "Mediterráneo contemporáneo",
+ "plot": {
+  "w": 30,
+  "d": 34,
+  "note": "Parcela 30 × 34 m; villa a 8 m del lindero norte (calle); jardín y piscina al sur, hacia el mar"
+ },
+ "pool": {
+  "r": [
+   2,
+   14.5,
+   14,
+   18.5
+  ],
+  "depth": 1.5
+ },
+ "floor_to_floor": 3.15,
+ "slab": 0.3,
+ "parapet": 0.5,
+ "terrace_parapet": 1.0,
+ "materials": {
+  "render": "Revoco de cal blanco roto (#F2EEE6)",
+  "stone": "Zócalo y muro de mampostería en piedra caliza local (#CDBFA6)",
+  "wood": "Pérgola y lamas de madera de iroko (#8A5A3B)",
+  "frames": "Carpintería de aluminio bronce oscuro (#3A332C)",
+  "floor": "Pavimento de travertino claro (#E6DCCB)",
+  "roof": "Cubierta plana invertida con grava blanca"
+ },
+ "floors": [
+  {
+   "id": "PB",
+   "title": "PLANTA BAJA",
+   "level": 0.0,
+   "footprint": [
+    0,
+    0,
+    16,
+    10
+   ],
+   "walls": [
+    [
+     0,
+     0,
+     16,
+     0.3
+    ],
+    [
+     0,
+     9.7,
+     16,
+     10
+    ],
+    [
+     0,
+     0,
+     0.3,
+     10
+    ],
+    [
+     15.7,
+     0,
+     16,
+     10
+    ],
+    [
+     11.7,
+     0.3,
+     12.0,
+     9.7
+    ],
+    [
+     0.3,
+     4.7,
+     11.7,
+     4.82
+    ],
+    [
+     12.0,
+     4.7,
+     15.7,
+     4.82
+    ],
+    [
+     5.0,
+     0.3,
+     5.12,
+     4.7
+    ],
+    [
+     7.0,
+     0.3,
+     7.12,
+     4.7
+    ],
+    [
+     5.12,
+     2.4,
+     7.0,
+     2.52
+    ],
+    [
+     12.0,
+     2.4,
+     15.7,
+     2.52
+    ]
+   ],
+   "openings": [
+    {
+     "type": "door_main",
+     "o": "h",
+     "a": 8.2,
+     "b": 9.4,
+     "c1": 0,
+     "c2": 0.3,
+     "swing": 1,
+     "hinge": "a",
+     "sill": 0.0,
+     "head": 2.6
+    },
+    {
+     "type": "window",
+     "o": "h",
+     "a": 1.4,
+     "b": 3.9,
+     "c1": 0,
+     "c2": 0.3,
+     "sill": 1.05,
+     "head": 2.15
+    },
+    {
+     "type": "window",
+     "o": "h",
+     "a": 5.6,
+     "b": 6.5,
+     "c1": 0,
+     "c2": 0.3,
+     "sill": 1.5,
+     "head": 2.15
+    },
+    {
+     "type": "sliding",
+     "o": "h",
+     "a": 1.0,
+     "b": 5.0,
+     "c1": 9.7,
+     "c2": 10,
+     "sill": 0.0,
+     "head": 2.6
+    },
+    {
+     "type": "sliding",
+     "o": "h",
+     "a": 6.0,
+     "b": 11.0,
+     "c1": 9.7,
+     "c2": 10,
+     "sill": 0.0,
+     "head": 2.6
+    },
+    {
+     "type": "sliding",
+     "o": "h",
+     "a": 12.8,
+     "b": 14.9,
+     "c1": 9.7,
+     "c2": 10,
+     "sill": 0.0,
+     "head": 2.6
+    },
+    {
+     "type": "window",
+     "o": "v",
+     "a": 1.5,
+     "b": 3.5,
+     "c1": 0,
+     "c2": 0.3,
+     "sill": 1.05,
+     "head": 2.15
+    },
+    {
+     "type": "window",
+     "o": "v",
+     "a": 6.0,
+     "b": 8.5,
+     "c1": 0,
+     "c2": 0.3,
+     "sill": 0.0,
+     "head": 2.6
+    },
+    {
+     "type": "door",
+     "o": "v",
+     "a": 0.9,
+     "b": 1.8,
+     "c1": 15.7,
+     "c2": 16,
+     "swing": 1,
+     "hinge": "a",
+     "sill": 0.0,
+     "head": 2.1
+    },
+    {
+     "type": "window",
+     "o": "v",
+     "a": 3.0,
+     "b": 4.0,
+     "c1": 15.7,
+     "c2": 16,
+     "sill": 1.5,
+     "head": 2.15
+    },
+    {
+     "type": "window",
+     "o": "v",
+     "a": 6.2,
+     "b": 8.2,
+     "c1": 15.7,
+     "c2": 16,
+     "sill": 0.9,
+     "head": 2.4
+    },
+    {
+     "type": "gap",
+     "o": "h",
+     "a": 1.3,
+     "b": 3.7,
+     "c1": 4.7,
+     "c2": 4.82,
+     "sill": 0.0,
+     "head": 2.4
+    },
+    {
+     "type": "gap",
+     "o": "h",
+     "a": 7.6,
+     "b": 9.6,
+     "c1": 4.7,
+     "c2": 4.82,
+     "sill": 0.0,
+     "head": 2.4
+    },
+    {
+     "type": "door",
+     "o": "v",
+     "a": 0.9,
+     "b": 1.72,
+     "c1": 5.0,
+     "c2": 5.12,
+     "swing": -1,
+     "hinge": "a",
+     "sill": 0.0,
+     "head": 2.1
+    },
+    {
+     "type": "door",
+     "o": "v",
+     "a": 3.4,
+     "b": 4.22,
+     "c1": 7.0,
+     "c2": 7.12,
+     "swing": 1,
+     "hinge": "b",
+     "sill": 0.0,
+     "head": 2.1
+    },
+    {
+     "type": "door",
+     "o": "h",
+     "a": 14.4,
+     "b": 15.22,
+     "c1": 4.7,
+     "c2": 4.82,
+     "swing": -1,
+     "hinge": "b",
+     "sill": 0.0,
+     "head": 2.1
+    },
+    {
+     "type": "door",
+     "o": "v",
+     "a": 5.3,
+     "b": 6.12,
+     "c1": 11.7,
+     "c2": 12.0,
+     "swing": 1,
+     "hinge": "a",
+     "sill": 0.0,
+     "head": 2.1
+    }
+   ],
+   "rooms": [
+    {
+     "name": "Cocina",
+     "r": [
+      0.3,
+      0.3,
+      5.0,
+      4.7
+     ],
+     "area": 20.68
+    },
+    {
+     "name": "Lavadero",
+     "r": [
+      5.12,
+      0.3,
+      7.0,
+      2.4
+     ],
+     "wet": 1,
+     "area": 3.95
+    },
+    {
+     "name": "Aseo",
+     "r": [
+      5.12,
+      2.52,
+      7.0,
+      4.7
+     ],
+     "wet": 1,
+     "area": 4.1
+    },
+    {
+     "name": "Vestíbulo",
+     "r": [
+      7.12,
+      0.3,
+      10.5,
+      4.7
+     ],
+     "area": 14.87
+    },
+    {
+     "name": "Escalera",
+     "r": [
+      10.5,
+      0.3,
+      11.7,
+      4.7
+     ],
+     "hide": 1,
+     "area": 5.28
+    },
+    {
+     "name": "Salón-comedor",
+     "r": [
+      0.3,
+      4.82,
+      11.7,
+      9.7
+     ],
+     "area": 55.63
+    },
+    {
+     "name": "Instalaciones",
+     "r": [
+      12.0,
+      0.3,
+      15.7,
+      2.4
+     ],
+     "wet": 1,
+     "area": 7.77
+    },
+    {
+     "name": "Baño 2",
+     "r": [
+      12.0,
+      2.52,
+      15.7,
+      4.7
+     ],
+     "wet": 1,
+     "area": 8.07
+    },
+    {
+     "name": "Dormitorio 4",
+     "r": [
+      12.0,
+      4.82,
+      15.7,
+      9.7
+     ],
+     "area": 18.06
+    }
+   ],
+   "stair": {
+    "r": [
+     10.5,
+     0.3,
+     11.7,
+     4.7
+    ],
+    "risers": 18,
+    "dir": "S",
+    "label": "SUBE"
+   },
+   "extras": [
+    {
+     "kind": "porch",
+     "r": [
+      0,
+      10,
+      12,
+      13
+     ],
+     "name": "Porche con pérgola de madera  12,00 × 3,00"
+    }
+   ]
+  },
+  {
+   "id": "P1",
+   "title": "PLANTA PRIMERA",
+   "level": 3.15,
+   "footprint": [
+    0,
+    0,
+    12,
+    10
+   ],
+   "walls": [
+    [
+     0,
+     0,
+     12,
+     0.3
+    ],
+    [
+     0,
+     9.7,
+     12,
+     10
+    ],
+    [
+     0,
+     0,
+     0.3,
+     10
+    ],
+    [
+     11.7,
+     0,
+     12,
+     10
+    ],
+    [
+     3.0,
+     0.3,
+     3.12,
+     4.7
+    ],
+    [
+     5.0,
+     0.3,
+     5.12,
+     9.7
+    ],
+    [
+     7.0,
+     0.3,
+     7.12,
+     4.7
+    ],
+    [
+     10.38,
+     0.3,
+     10.5,
+     4.7
+    ],
+    [
+     0.3,
+     4.7,
+     5.0,
+     4.82
+    ],
+    [
+     5.12,
+     4.7,
+     10.5,
+     4.82
+    ],
+    [
+     5.12,
+     6.02,
+     11.7,
+     6.14
+    ],
+    [
+     8.35,
+     6.14,
+     8.47,
+     9.7
+    ]
+   ],
+   "openings": [
+    {
+     "type": "window",
+     "o": "h",
+     "a": 0.9,
+     "b": 2.4,
+     "c1": 0,
+     "c2": 0.3,
+     "sill": 1.5,
+     "head": 2.15
+    },
+    {
+     "type": "window",
+     "o": "h",
+     "a": 5.6,
+     "b": 6.5,
+     "c1": 0,
+     "c2": 0.3,
+     "sill": 1.5,
+     "head": 2.15
+    },
+    {
+     "type": "window",
+     "o": "h",
+     "a": 7.8,
+     "b": 9.8,
+     "c1": 0,
+     "c2": 0.3,
+     "sill": 0.9,
+     "head": 2.2
+    },
+    {
+     "type": "window",
+     "o": "h",
+     "a": 10.7,
+     "b": 11.5,
+     "c1": 0,
+     "c2": 0.3,
+     "sill": 0.3,
+     "head": 2.6
+    },
+    {
+     "type": "sliding",
+     "o": "h",
+     "a": 1.0,
+     "b": 4.3,
+     "c1": 9.7,
+     "c2": 10,
+     "sill": 0.0,
+     "head": 2.6
+    },
+    {
+     "type": "sliding",
+     "o": "h",
+     "a": 5.8,
+     "b": 7.7,
+     "c1": 9.7,
+     "c2": 10,
+     "sill": 0.0,
+     "head": 2.6
+    },
+    {
+     "type": "sliding",
+     "o": "h",
+     "a": 9.1,
+     "b": 11.0,
+     "c1": 9.7,
+     "c2": 10,
+     "sill": 0.0,
+     "head": 2.6
+    },
+    {
+     "type": "window",
+     "o": "v",
+     "a": 6.0,
+     "b": 8.5,
+     "c1": 0,
+     "c2": 0.3,
+     "sill": 0.9,
+     "head": 2.4
+    },
+    {
+     "type": "window",
+     "o": "v",
+     "a": 7.0,
+     "b": 8.6,
+     "c1": 11.7,
+     "c2": 12,
+     "sill": 0.9,
+     "head": 2.4
+    },
+    {
+     "type": "door_glass",
+     "o": "v",
+     "a": 5.0,
+     "b": 5.82,
+     "c1": 11.7,
+     "c2": 12.0,
+     "swing": 1,
+     "hinge": "a",
+     "sill": 0.0,
+     "head": 2.3
+    },
+    {
+     "type": "door",
+     "o": "h",
+     "a": 1.4,
+     "b": 2.22,
+     "c1": 4.7,
+     "c2": 4.82,
+     "swing": -1,
+     "hinge": "a",
+     "sill": 0.0,
+     "head": 2.1
+    },
+    {
+     "type": "door",
+     "o": "h",
+     "a": 3.6,
+     "b": 4.42,
+     "c1": 4.7,
+     "c2": 4.82,
+     "swing": -1,
+     "hinge": "b",
+     "sill": 0.0,
+     "head": 2.1
+    },
+    {
+     "type": "door",
+     "o": "v",
+     "a": 5.1,
+     "b": 5.92,
+     "c1": 5.0,
+     "c2": 5.12,
+     "swing": -1,
+     "hinge": "a",
+     "sill": 0.0,
+     "head": 2.1
+    },
+    {
+     "type": "door",
+     "o": "h",
+     "a": 5.6,
+     "b": 6.42,
+     "c1": 4.7,
+     "c2": 4.82,
+     "swing": -1,
+     "hinge": "a",
+     "sill": 0.0,
+     "head": 2.1
+    },
+    {
+     "type": "door",
+     "o": "h",
+     "a": 7.6,
+     "b": 8.42,
+     "c1": 4.7,
+     "c2": 4.82,
+     "swing": -1,
+     "hinge": "a",
+     "sill": 0.0,
+     "head": 2.1
+    },
+    {
+     "type": "door",
+     "o": "h",
+     "a": 7.3,
+     "b": 8.12,
+     "c1": 6.02,
+     "c2": 6.14,
+     "swing": 1,
+     "hinge": "b",
+     "sill": 0.0,
+     "head": 2.1
+    },
+    {
+     "type": "door",
+     "o": "h",
+     "a": 9.4,
+     "b": 10.22,
+     "c1": 6.02,
+     "c2": 6.14,
+     "swing": 1,
+     "hinge": "a",
+     "sill": 0.0,
+     "head": 2.1
+    }
+   ],
+   "rooms": [
+    {
+     "name": "Baño principal",
+     "r": [
+      0.3,
+      0.3,
+      3.0,
+      4.7
+     ],
+     "wet": 1,
+     "area": 11.88
+    },
+    {
+     "name": "Vestidor",
+     "r": [
+      3.12,
+      0.3,
+      5.0,
+      4.7
+     ],
+     "area": 8.27
+    },
+    {
+     "name": "Dormitorio principal",
+     "r": [
+      0.3,
+      4.82,
+      5.0,
+      9.7
+     ],
+     "area": 22.94
+    },
+    {
+     "name": "Baño 3",
+     "r": [
+      5.12,
+      0.3,
+      7.0,
+      4.7
+     ],
+     "wet": 1,
+     "area": 8.27
+    },
+    {
+     "name": "Estudio",
+     "r": [
+      7.12,
+      0.3,
+      10.38,
+      4.7
+     ],
+     "area": 14.34
+    },
+    {
+     "name": "Escalera",
+     "r": [
+      10.5,
+      0.3,
+      11.7,
+      4.7
+     ],
+     "hide": 1,
+     "area": 5.28
+    },
+    {
+     "name": "Distribuidor",
+     "r": [
+      5.12,
+      4.82,
+      11.7,
+      6.02
+     ],
+     "area": 7.9
+    },
+    {
+     "name": "Dormitorio 2",
+     "r": [
+      5.12,
+      6.14,
+      8.35,
+      9.7
+     ],
+     "area": 11.5
+    },
+    {
+     "name": "Dormitorio 3",
+     "r": [
+      8.47,
+      6.14,
+      11.7,
+      9.7
+     ],
+     "area": 11.5
+    }
+   ],
+   "stair": {
+    "r": [
+     10.5,
+     0.3,
+     11.7,
+     4.7
+    ],
+    "risers": 18,
+    "dir": "N",
+    "label": "BAJA"
+   },
+   "extras": [
+    {
+     "kind": "terrace",
+     "r": [
+      12.0,
+      0,
+      16,
+      10
+     ],
+     "name": "Terraza transitable",
+     "sub": "sobre Dormitorio 4 · 3,85 × 9,70"
+    },
+    {
+     "kind": "pergola_below",
+     "r": [
+      0,
+      10,
+      12,
+      13
+     ],
+     "name": "Pérgola del porche (en PB)"
+    }
+   ]
+  }
+ ]
+}

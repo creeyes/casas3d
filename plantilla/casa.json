@@ -1,0 +1,88 @@
+{
+  "slug": "SLUG",
+  "origen": "real",
+  "idioma": "es",
+  "idiomas": ["es"],
+  "meta": {
+    "titulo": "NOMBRE · LOCALIDAD",
+    "descripcion": "Una frase concreta: tipo de casa, lo más llamativo y dónde está."
+  },
+  "marca": {
+    "nombre": "NOMBRE",
+    "subtitulo": "LOCALIDAD · ZONA",
+    "boton": "Solicitar visita"
+  },
+  "diseno": { "estilo": "propio", "portada": "centro", "textos": "lados" },
+  "formulario": { "tipo": "demo" },
+
+  "tramos": {
+    "exterior": { "video": "media/video.mp4", "inicio": 0.0, "fin": 8.0 }
+  },
+
+  "secciones": [
+    {
+      "tipo": "video", "tramo": "exterior", "alto": 500,
+      "portada": {
+        "ante": "Antetítulo corto",
+        "titulo": "NOMBRE",
+        "texto": "Dos líneas con lo esencial de la casa.",
+        "pista": "Desliza para recorrer la casa"
+      },
+      "textos": [
+        { "desde": 0.18, "hasta": 0.45, "lado": "izq", "ante": "La parcela", "titulo": "Dato concreto", "texto": "Qué se ve en ese momento del vídeo." },
+        { "desde": 0.55, "hasta": 0.90, "lado": "der", "ante": "Exterior", "titulo": "Dato concreto", "texto": "Qué se ve en ese momento del vídeo." }
+      ]
+    },
+    {
+      "tipo": "cifras",
+      "items": [
+        { "valor": "000", "unidad": "m²", "etiqueta": "Construidos" },
+        { "valor": "0", "etiqueta": "Dormitorios" },
+        { "valor": "0", "etiqueta": "Baños" },
+        { "valor": "000", "unidad": "m²", "etiqueta": "Parcela" }
+      ]
+    },
+    {
+      "tipo": "pausa", "ante": "Antetítulo", "titulo": "Frase de transición",
+      "texto": "Una línea que prepare el siguiente tramo de vídeo."
+    },
+    {
+      "tipo": "planos", "ante": "La distribución", "titulo": "Planos de la vivienda",
+      "texto": "Superficie útil total y cómo se reparte.",
+      "plantas": [
+        { "imagen": "media/plano_pb.png", "titulo": "Planta baja", "meta": "000 m² útiles",
+          "estancias": [["Salón-comedor", "00 m²"], ["Cocina", "00 m²"]] }
+      ]
+    },
+    {
+      "tipo": "detalle", "lado": "izq", "imagen": "media/detalle_1.jpg",
+      "ante": "Antetítulo", "titulo": "Un detalle que importe",
+      "texto": "Por qué ese detalle es especial en esta casa concreta.",
+      "datos": [["Dato", "Valor"], ["Dato", "Valor"]]
+    },
+    {
+      "tipo": "galeria", "ante": "La casa en imágenes", "titulo": "Galería",
+      "imagenes": [
+        { "src": "media/foto_1.jpg", "pie": "Pie de foto" },
+        { "src": "media/plano_completo.png", "pie": "Plano", "ajuste": "contener" }
+      ]
+    },
+    {
+      "tipo": "mapa", "ante": "Ubicación", "titulo": "Título de la zona",
+      "texto": "Qué hay cerca. Ubicación aproximada: la dirección exacta se facilita en la visita.",
+      "centro": [40.4168, -3.7038], "zoom": 13, "exacto": false, "radio": 500,
+      "puntos": [
+        { "nombre": "Lugar cercano", "lat": 40.4153, "lon": -3.7074 }
+      ]
+    },
+    {
+      "tipo": "contacto", "imagen": "media/foto_1.jpg",
+      "ante": "LOCALIDAD", "titulo": "NOMBRE",
+      "precio": "000.000 €", "nota": "",
+      "boton": "Solicitar visita",
+      "legal": "Usaremos tus datos solo para gestionar la visita."
+    }
+  ],
+
+  "pie": { "texto": "Texto legal del pie: agencia, referencia, aviso si hay imágenes recreadas." }
+}

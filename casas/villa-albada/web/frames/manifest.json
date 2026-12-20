@@ -1,0 +1,10 @@
+{
+ "aerea": {
+  "n": 105,
+  "movil": true
+ },
+ "fachada": {
+  "n": 96,
+  "movil": true
+ }
+}

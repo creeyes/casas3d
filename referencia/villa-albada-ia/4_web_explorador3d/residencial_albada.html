@@ -1,0 +1,1096 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Residencial Albada · Villas en Altea</title>
+<meta name="description" content="Residencial Albada: tres villas mediterráneas con piscina en Altea (Alicante). Explora el modelo 3D, los planos y la disponibilidad.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink:#221f1b; --ink2:#4a443d; --muted:#81776b; --bg:#f5f1e9; --bg2:#ece6db; --card:#fffdf9; --line:#e2d9cb;
+    --acc:#a0522d; --acc-soft:#f3e3d8; --olive:#6b7350; --ok:#4f7a4a; --res:#b07a1e; --sold:#9a3b34;
+    --serif:"Cormorant Garamond", Georgia, "Times New Roman", serif;
+    --sans:Inter, "Helvetica Neue", Helvetica, Arial, sans-serif;
+    --r:18px;
+  }
+  * { box-sizing:border-box; }
+  html { scroll-behavior:smooth; }
+  body { margin:0; background:var(--bg); color:var(--ink); font-family:var(--sans); font-size:16px; line-height:1.55; -webkit-font-smoothing:antialiased; }
+  a { color:inherit; }
+  h1, h2, h3 { font-family:var(--serif); font-weight:500; letter-spacing:.2px; line-height:1.08; margin:0; }
+  .eyebrow { font-size:12px; letter-spacing:3px; text-transform:uppercase; color:var(--acc); font-weight:600; }
+  .wrap { width:min(1320px, 100% - 48px); margin-inline:auto; }
+  section { padding:96px 0; }
+  .btn { display:inline-flex; align-items:center; gap:8px; border:1px solid transparent; border-radius:999px; padding:13px 22px;
+         font:600 14px/1 var(--sans); letter-spacing:.3px; cursor:pointer; text-decoration:none; transition:background .2s, color .2s, border-color .2s, transform .2s; }
+  .btn:active { transform:translateY(1px); }
+  .btn-dark { background:var(--ink); color:#fff; } .btn-dark:hover { background:#000; }
+  .btn-acc { background:var(--acc); color:#fff; } .btn-acc:hover { background:#8a4424; }
+  .btn-ghost { border-color:rgba(255,255,255,.6); color:#fff; } .btn-ghost:hover { background:rgba(255,255,255,.14); }
+  .btn-line { border-color:var(--line); background:var(--card); color:var(--ink); } .btn-line:hover { border-color:var(--ink); }
+  .btn-sm { padding:9px 15px; font-size:13px; }
+
+  /* ---------- NAV ---------- */
+  #nav { position:fixed; inset:0 0 auto; z-index:50; transition:background .3s, box-shadow .3s, color .3s; color:#fff; }
+  #nav .wrap { display:flex; align-items:center; justify-content:space-between; height:72px; }
+  #nav.solid { background:rgba(245,241,233,.94); backdrop-filter:blur(10px); color:var(--ink); box-shadow:0 1px 0 var(--line); }
+  .logo { font-family:var(--serif); font-size:24px; letter-spacing:5px; text-decoration:none; font-weight:600; }
+  .logo small { font-family:var(--sans); font-size:10px; letter-spacing:3px; margin-left:8px; opacity:.75; font-weight:500; }
+  #nav nav { display:flex; gap:28px; align-items:center; font-size:14px; }
+  #nav nav a { text-decoration:none; opacity:.9; } #nav nav a:hover { opacity:1; text-decoration:underline; text-underline-offset:4px; }
+  #nav .btn { padding:10px 18px; font-size:13px; }
+  #nav:not(.solid) .btn-dark { background:#fff; color:var(--ink); }
+  #menuBtn { display:none; background:none; border:0; color:inherit; font-size:26px; cursor:pointer; padding:6px; }
+
+  /* ---------- HERO ---------- */
+  #hero { position:relative; min-height:min(100svh, 980px); display:flex; align-items:flex-end; color:#fff; padding:0 0 64px;
+          background:#24343f linear-gradient(160deg,#3f5866 0%,#24343f 60%,#1c2329 100%); overflow:hidden; }
+  #heroImg { position:absolute; inset:0; background-size:cover; background-position:center 60%; opacity:0; transform:scale(1.04);
+             transition:opacity 1.4s ease, transform 8s ease-out; }
+  #heroImg.on { opacity:1; transform:scale(1); }
+  #hero::after { content:""; position:absolute; inset:0; background:linear-gradient(180deg, rgba(15,18,20,.45) 0%, rgba(15,18,20,0) 30%, rgba(15,18,20,.1) 55%, rgba(15,18,20,.72) 100%); }
+  #hero .wrap { position:relative; z-index:2; }
+  #hero h1 { font-size:clamp(52px, 8.4vw, 124px); margin:14px 0 14px; font-weight:500; }
+  #hero .eyebrow { color:#f1d7c4; }
+  #hero p.lead { font-size:clamp(17px, 1.6vw, 21px); max-width:620px; margin:0 0 30px; opacity:.94; }
+  .hero-cta { display:flex; gap:12px; flex-wrap:wrap; margin-bottom:44px; }
+  .stats { display:grid; grid-template-columns:repeat(4, minmax(0,1fr)); border-top:1px solid rgba(255,255,255,.35); max-width:960px; }
+  .stats div { padding:18px 18px 0 0; }
+  .stats b { display:block; font-family:var(--serif); font-size:clamp(26px, 3vw, 38px); font-weight:500; line-height:1.1; }
+  .stats span { font-size:13px; opacity:.85; }
+
+  /* ---------- EXPLORADOR ---------- */
+  #explorar { padding-top:88px; }
+  .head { display:flex; justify-content:space-between; align-items:flex-end; gap:30px; margin-bottom:30px; flex-wrap:wrap; }
+  .head h2 { font-size:clamp(36px, 4.4vw, 58px); margin-top:10px; }
+  .head p { max-width:520px; color:var(--ink2); margin:0; }
+  .explorer { display:grid; grid-template-columns:minmax(0,1fr) 390px; gap:20px; align-items:start; }
+  #viewer { position:relative; height:clamp(480px, 76vh, 800px); border-radius:var(--r); overflow:hidden; background:#cfd9e0; box-shadow:0 20px 50px -30px rgba(40,30,20,.5); touch-action:none; }
+  #viewer canvas { display:block; max-width:100%; }
+  .explorer > div { min-width:0; }
+  #loading { position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:14px;
+             background:linear-gradient(160deg,#dfe6ea,#cfd9e0); color:var(--ink2); font-size:14px; z-index:6; transition:opacity .6s; }
+  #loading.off { opacity:0; pointer-events:none; }
+  .spin { width:34px; height:34px; border:3px solid rgba(0,0,0,.12); border-top-color:var(--acc); border-radius:50%; animation:sp 1s linear infinite; }
+  @keyframes sp { to { transform:rotate(360deg); } }
+  .vtools { position:absolute; top:14px; right:14px; z-index:4; display:flex; gap:8px; }
+  .vtools button { border:0; background:rgba(255,253,249,.92); backdrop-filter:blur(8px); border-radius:999px; padding:9px 14px; font:500 12.5px var(--sans);
+                   color:var(--ink); cursor:pointer; box-shadow:0 4px 14px rgba(0,0,0,.12); }
+  .vtools button:hover { background:#fff; }
+  .crumbs { position:absolute; top:14px; left:14px; z-index:4; display:flex; gap:6px; flex-wrap:wrap; max-width:60%; }
+  .crumbs button { border:0; background:rgba(34,31,27,.72); color:#fff; border-radius:999px; padding:7px 12px; font:500 12px var(--sans); cursor:pointer; }
+  .crumbs button:last-child { background:var(--acc); cursor:default; }
+  .vhint { position:absolute; bottom:14px; right:14px; z-index:3; font-size:11.5px; color:#fff; background:rgba(34,31,27,.6); padding:6px 11px; border-radius:999px; pointer-events:none; }
+  .pin { pointer-events:auto; cursor:pointer; display:flex; align-items:center; gap:8px; background:rgba(255,253,249,.95); border-radius:999px;
+         padding:4px 12px 4px 4px; box-shadow:0 6px 18px rgba(0,0,0,.22); font:500 12px var(--sans); color:var(--ink); white-space:nowrap;
+         transform:translateY(-50%); transition:transform .2s, background .2s; }
+  .pin:hover { transform:translateY(-50%) scale(1.06); }
+  .pin i { font-style:normal; width:26px; height:26px; border-radius:50%; background:var(--ink); color:#fff; display:grid; place-items:center; font-weight:600; }
+  .pin em { font-style:normal; display:block; font-size:10.5px; color:var(--muted); line-height:1.1; }
+  .pin.on { background:var(--acc); color:#fff; } .pin.on i { background:#fff; color:var(--acc); } .pin.on em { color:#f6e1d3; }
+  .pin.hide { display:none; }
+
+  /* ficha flotante */
+  #card { position:absolute; left:14px; bottom:14px; z-index:5; width:350px; max-height:calc(100% - 70px); overflow:auto;
+          background:rgba(255,253,249,.96); backdrop-filter:blur(10px); border-radius:16px; padding:20px; box-shadow:0 14px 40px rgba(0,0,0,.2); }
+  #card .k { font-size:11px; letter-spacing:2px; text-transform:uppercase; color:var(--muted); font-weight:600; }
+  #card h3 { font-size:30px; margin:4px 0 2px; }
+  #card .sub { color:var(--ink2); font-size:13.5px; margin:0 0 12px; }
+  .price { font-family:var(--serif); font-size:32px; font-weight:600; margin:4px 0 0; }
+  .price small { font-family:var(--sans); font-size:12px; color:var(--muted); font-weight:400; margin-left:6px; }
+  .grid { display:grid; grid-template-columns:1fr 1fr; gap:10px 14px; margin:14px 0; padding:14px 0; border-top:1px solid var(--line); border-bottom:1px solid var(--line); }
+  .grid div { font-size:12px; color:var(--muted); } .grid b { display:block; font-size:15px; color:var(--ink); font-weight:600; }
+  .tag { display:inline-flex; align-items:center; gap:6px; font-size:11.5px; font-weight:600; padding:4px 10px; border-radius:999px; background:#e8f0e4; color:var(--ok); }
+  .tag::before { content:""; width:7px; height:7px; border-radius:50%; background:currentColor; }
+  .tag.res { background:#f6ecd9; color:var(--res); } .tag.sold { background:#f4e1df; color:var(--sold); }
+  .rlist { list-style:none; margin:10px 0 14px; padding:0; font-size:13.5px; }
+  .rlist li { display:flex; justify-content:space-between; padding:6px 8px; border-radius:8px; cursor:pointer; }
+  .rlist li:hover { background:var(--acc-soft); }
+  .rlist li span { color:var(--muted); }
+  .acts { display:flex; gap:8px; flex-wrap:wrap; }
+
+  /* panel lateral */
+  aside.side { display:flex; flex-direction:column; gap:16px; }
+  .panel { background:var(--card); border:1px solid var(--line); border-radius:var(--r); padding:18px; }
+  .panel h4 { margin:0 0 12px; font-size:11px; letter-spacing:2px; text-transform:uppercase; color:var(--muted); font-weight:600; display:flex; justify-content:space-between; }
+  .villas { display:grid; gap:8px; }
+  .vbtn { display:grid; grid-template-columns:38px 1fr auto; align-items:center; gap:12px; text-align:left; width:100%; border:1px solid var(--line); background:#fff;
+          border-radius:14px; padding:10px 12px; cursor:pointer; font:inherit; color:var(--ink); transition:border-color .2s, box-shadow .2s; }
+  .vbtn:hover { border-color:#c9bba8; }
+  .vbtn.on { border-color:var(--acc); box-shadow:0 0 0 3px var(--acc-soft); }
+  .vbtn i { font-style:normal; width:38px; height:38px; border-radius:50%; background:var(--bg2); display:grid; place-items:center; font-family:var(--serif); font-size:22px; font-weight:600; }
+  .vbtn.on i { background:var(--acc); color:#fff; }
+  .vbtn b { display:block; font-size:14.5px; } .vbtn small { color:var(--muted); font-size:12px; }
+  .vbtn .p { text-align:right; font-weight:600; font-size:14px; } .vbtn .p .tag { margin-top:4px; }
+  .tabs { display:grid; grid-template-columns:repeat(4,1fr); gap:4px; background:var(--bg2); border-radius:12px; padding:4px; }
+  .tabs button { border:0; background:transparent; border-radius:9px; padding:9px 4px; font:500 12.5px var(--sans); color:var(--ink2); cursor:pointer; }
+  .tabs button.on { background:#fff; color:var(--ink); font-weight:600; box-shadow:0 1px 3px rgba(0,0,0,.12); }
+  .tabs button:disabled { opacity:.4; cursor:not-allowed; }
+  #plan { margin-top:12px; background:#fbf8f2; border-radius:12px; border:1px solid var(--line); }
+  #plan svg { display:block; width:100%; height:auto; }
+  #plan .z { fill:#fff; stroke:none; cursor:pointer; transition:fill .15s; }
+  #plan .z:hover { fill:var(--acc-soft); }
+  #plan .z.on { fill:#e8b99d; }
+  #plan .zx { fill:#e9eddc; cursor:pointer; } #plan .zx:hover { fill:#dfe6c9; } #plan .zx.on { fill:#e8b99d; }
+  #plan .wall { fill:#2b2723; } #plan .gap { fill:#fbf8f2; } #plan .glass { stroke:#5d8ea6; stroke-width:.06; }
+  #plan .lbl { font-family:var(--sans); fill:#3a342e; text-anchor:middle; pointer-events:none; }
+  #plan .lbl tspan.a { fill:#8a8075; }
+  #plan .plot { fill:#e9eddc; stroke:#b9b29f; stroke-width:.25; cursor:pointer; }
+  #plan .plot:hover { fill:#dfe6c9; } #plan .plot.on { fill:#f2d4c1; stroke:var(--acc); stroke-width:.5; }
+  #plan .house { fill:#fff; stroke:#2b2723; stroke-width:.3; pointer-events:none; }
+  #plan .poolp { fill:#9fd2df; stroke:#6fb3c4; stroke-width:.15; pointer-events:none; }
+  #plan .hint { font-family:var(--sans); fill:#8a8075; }
+  .plan-legend { display:flex; justify-content:space-between; gap:10px; font-size:11.5px; color:var(--muted); margin-top:8px; }
+
+  /* ---------- DISPONIBILIDAD ---------- */
+  #disponibilidad { background:var(--card); border-top:1px solid var(--line); border-bottom:1px solid var(--line); }
+  table { width:100%; border-collapse:collapse; font-size:15px; }
+  th { text-align:left; font-size:11px; letter-spacing:2px; text-transform:uppercase; color:var(--muted); font-weight:600; padding:12px 14px; border-bottom:1px solid var(--line); }
+  td { padding:18px 14px; border-bottom:1px solid var(--line); }
+  td.v { font-family:var(--serif); font-size:24px; font-weight:600; white-space:nowrap; }
+  td.pr { font-weight:600; white-space:nowrap; }
+  .tablewrap { overflow-x:auto; }
+
+  /* ---------- CALIDADES ---------- */
+  .feat { display:grid; grid-template-columns:repeat(4, minmax(0,1fr)); gap:18px; margin-top:40px; }
+  .feat article { background:var(--card); border:1px solid var(--line); border-radius:var(--r); padding:26px 22px; }
+  .feat .ic { width:44px; height:44px; border-radius:12px; background:var(--acc-soft); color:var(--acc); display:grid; place-items:center; margin-bottom:18px; }
+  .feat h3 { font-size:25px; margin-bottom:8px; }
+  .feat p { margin:0; color:var(--ink2); font-size:14.5px; }
+  .split { display:grid; grid-template-columns:1fr 1fr; gap:60px; align-items:center; }
+  .split h2 { font-size:clamp(36px,4.2vw,56px); margin:10px 0 18px; }
+  .split p { color:var(--ink2); }
+  .dist { list-style:none; padding:0; margin:24px 0 0; display:grid; grid-template-columns:1fr 1fr; gap:12px 30px; }
+  .dist li { display:flex; justify-content:space-between; border-bottom:1px solid var(--line); padding:10px 0; font-size:14.5px; }
+  .dist b { font-weight:600; }
+  .mapcard { background:#dfe7e3; border-radius:var(--r); overflow:hidden; aspect-ratio:4/3.2; }
+  .mapcard svg { width:100%; height:100%; display:block; }
+
+  /* ---------- CONTACTO ---------- */
+  #contacto { background:#221f1b; color:#f4efe7; }
+  #contacto .split p { color:#cfc6b9; }
+  form { background:#2c2824; border-radius:var(--r); padding:28px; display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+  label { display:flex; flex-direction:column; gap:6px; font-size:12px; letter-spacing:1px; text-transform:uppercase; color:#b9ae9f; }
+  label.full { grid-column:1/-1; }
+  input, select, textarea { font:15px var(--sans); color:#fff; background:#221f1b; border:1px solid #4a433b; border-radius:10px; padding:12px 13px; }
+  input:focus, select:focus, textarea:focus { outline:2px solid var(--acc); border-color:transparent; }
+  textarea { min-height:96px; resize:vertical; }
+  .chk { flex-direction:row; align-items:flex-start; gap:10px; text-transform:none; letter-spacing:0; font-size:13px; color:#cfc6b9; }
+  .chk input { margin-top:3px; accent-color:var(--acc); }
+  #formOk { grid-column:1/-1; display:none; background:#33402f; color:#e3efd9; padding:14px 16px; border-radius:10px; font-size:14px; }
+  footer { background:#1a1815; color:#9d9386; font-size:13px; padding:34px 0; }
+  footer .wrap { display:flex; justify-content:space-between; gap:20px; flex-wrap:wrap; }
+  .disclaimer { max-width:760px; }
+
+  .reveal { opacity:0; transform:translateY(18px); transition:opacity .8s ease, transform .8s ease; }
+  .reveal.in { opacity:1; transform:none; }
+
+  /* ---------- RESPONSIVE ---------- */
+  @media (max-width:1100px) {
+    .explorer { grid-template-columns:minmax(0,1fr); }
+    aside.side { display:grid; grid-template-columns:1fr 1fr; }
+    .feat { grid-template-columns:1fr 1fr; }
+  }
+  @media (max-width:820px) {
+    section { padding:70px 0; }
+    #nav nav { position:fixed; top:72px; left:0; right:0; flex-direction:column; align-items:stretch; gap:0; background:var(--bg); color:var(--ink);
+               padding:8px 24px 20px; box-shadow:0 12px 24px rgba(0,0,0,.12); display:none; }
+    #nav nav.open { display:flex; }
+    #nav nav a { padding:13px 0; border-bottom:1px solid var(--line); }
+    #nav nav .btn { margin-top:14px; justify-content:center; }
+    #menuBtn { display:block; }
+    .stats { grid-template-columns:1fr 1fr; }
+    .stats div { padding-bottom:12px; }
+    #viewer { height:62svh; min-height:400px; }
+    #card { position:static; width:auto; max-height:none; margin-top:14px; box-shadow:none; border:1px solid var(--line); }
+    aside.side { grid-template-columns:1fr; }
+    .split { grid-template-columns:1fr; gap:36px; }
+    .feat { grid-template-columns:1fr; }
+    form { grid-template-columns:1fr; padding:20px; }
+    .dist { grid-template-columns:1fr; }
+    .crumbs { max-width:calc(100% - 120px); }
+    .vhint { display:none; }
+  }
+  @media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } .reveal { opacity:1; transform:none; transition:none; } #heroImg { transition:opacity .3s; transform:none; } }
+</style>
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+} }
+</script>
+</head>
+<body>
+
+<!-- ================================================================ NAV -->
+<header id="nav">
+  <div class="wrap">
+    <a class="logo" href="#hero">ALBADA<small>RESIDENCIAL</small></a>
+    <nav id="menu">
+      <a href="#explorar">Explorar en 3D</a>
+      <a href="#disponibilidad">Disponibilidad</a>
+      <a href="#calidades">Calidades</a>
+      <a href="#ubicacion">Ubicación</a>
+      <a class="btn btn-dark" href="#contacto">Solicitar visita</a>
+    </nav>
+    <button id="menuBtn" aria-label="Abrir menú" aria-expanded="false">☰</button>
+  </div>
+</header>
+
+<!-- ================================================================ HERO -->
+<section id="hero">
+  <div id="heroImg" role="img" aria-label="Vista aérea de las tres villas de Residencial Albada al atardecer"></div>
+  <div class="wrap">
+    <div class="eyebrow">Altea · Costa Blanca · Entrega primavera 2028</div>
+    <h1>Residencial Albada</h1>
+    <p class="lead">Tres villas mediterráneas de piedra y cal, con piscina y jardín orientados al mar. Diseño contemporáneo, materiales locales y solo tres parcelas.</p>
+    <div class="hero-cta">
+      <a class="btn btn-acc" href="#explorar">Explorar en 3D →</a>
+      <a class="btn btn-ghost" href="#contacto">Solicitar información</a>
+    </div>
+    <div class="stats">
+      <div><b>3 villas</b><span>Unifamiliares aisladas</span></div>
+      <div><b>280 m²</b><span>Construidos por villa</span></div>
+      <div><b>1.020 m²</b><span>Parcela con piscina</span></div>
+      <div><b id="fromPrice">—</b><span>Precio desde</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================================================================ EXPLORADOR 3D -->
+<section id="explorar">
+  <div class="wrap">
+    <div class="head reveal">
+      <div>
+        <div class="eyebrow">Explorador interactivo</div>
+        <h2>Elige tu villa, planta y estancia</h2>
+      </div>
+      <p>Selecciona una villa en el modelo, en la lista o en el plano. La cámara vuela hasta ella, la resalta y te muestra superficies, orientación y precio. El plano 2D se mueve contigo.</p>
+    </div>
+
+    <div class="explorer">
+      <div>
+        <div id="viewer">
+          <div id="loading"><div class="spin"></div><span id="loadTxt">Cargando modelo 3D…</span></div>
+          <div class="crumbs" id="crumbs"></div>
+          <div class="vtools"><button id="btnOverview" title="Ver toda la promoción">⤢ Vista general</button></div>
+          <div class="vhint">Arrastrar: girar · Rueda: zoom · Clic: seleccionar</div>
+          <div id="card" aria-live="polite"></div>
+        </div>
+      </div>
+
+      <aside class="side">
+        <div class="panel">
+          <h4>Villas <span id="availTxt"></span></h4>
+          <div class="villas" id="villaList"></div>
+        </div>
+        <div class="panel">
+          <h4>Planta <span id="planTitle"></span></h4>
+          <div class="tabs" id="tabs">
+            <button data-l="villa">Villa</button>
+            <button data-l="PB">Baja</button>
+            <button data-l="P1">Primera</button>
+            <button data-l="EXT">Exterior</button>
+          </div>
+          <div id="plan"></div>
+          <div class="plan-legend"><span id="planHint">Pulsa una parcela del plano</span><span>N ↑</span></div>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- ================================================================ DISPONIBILIDAD -->
+<section id="disponibilidad">
+  <div class="wrap">
+    <div class="head reveal">
+      <div><div class="eyebrow">Disponibilidad</div><h2>Tres parcelas, tres villas</h2></div>
+      <p>Mismo proyecto arquitectónico en tres parcelas de 30 × 34 m. Cambian la posición, la privacidad y las vistas.</p>
+    </div>
+    <div class="tablewrap reveal">
+      <table>
+        <thead><tr><th>Villa</th><th>Parcela</th><th>Construida</th><th>Útil</th><th>Dorm.</th><th>Baños</th><th>Orientación</th><th>Estado</th><th>Precio</th><th></th></tr></thead>
+        <tbody id="tbody"></tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ================================================================ CALIDADES -->
+<section id="calidades">
+  <div class="wrap">
+    <div class="head reveal">
+      <div><div class="eyebrow">Arquitectura y calidades</div><h2>Hecha con el paisaje</h2></div>
+      <p>Revoco de cal, mampostería de piedra caliza del lugar, madera de iroko y aluminio bronce. Una casa fresca en verano y luminosa en invierno.</p>
+    </div>
+    <div class="feat">
+      <article class="reveal"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg></div>
+        <h3>Orientación sur</h3><p>Salón, porche, piscina y dormitorios principales abiertos al sur y al mar. Pérgola de iroko que filtra el sol de verano.</p></article>
+      <article class="reveal"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 20h18M5 20V9l7-5 7 5v11"/><path d="M9 20v-6h6v6"/></svg></div>
+        <h3>Piedra y cal</h3><p>Zócalo y ala de invitados en mampostería de piedra local. Fachadas de revoco de cal transpirable en blanco roto.</p></article>
+      <article class="reveal"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></div>
+        <h3>Energía casi nula</h3><p>Aerotermia con suelo radiante y refrescante, placas fotovoltaicas en cubierta y carpinterías con rotura de puente térmico.</p></article>
+      <article class="reveal"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 16c2 0 2-1.5 4-1.5S8 16 10 16s2-1.5 4-1.5 2 1.5 4 1.5 2-1.5 4-1.5"/><path d="M2 20c2 0 2-1.5 4-1.5S8 20 10 20s2-1.5 4-1.5 2 1.5 4 1.5 2-1.5 4-1.5"/><path d="M7 13V5a2 2 0 0 1 4 0M13 13V5a2 2 0 0 1 4 0M7 8h6"/></svg></div>
+        <h3>Piscina 12 × 4 m</h3><p>Piscina de cloración salina con playa de travertino, jardín mediterráneo con olivos y cipreses y riego por goteo.</p></article>
+    </div>
+  </div>
+</section>
+
+<!-- ================================================================ UBICACIÓN -->
+<section id="ubicacion" style="padding-top:0">
+  <div class="wrap split">
+    <div class="reveal">
+      <div class="eyebrow">Ubicación</div>
+      <h2>Entre la sierra y el Mediterráneo</h2>
+      <p>Residencial Albada se asoma al mar desde una ladera tranquila de Altea, con la sierra a la espalda. Tienes cerca el casco antiguo, las calas y los servicios de la Marina Baixa.</p>
+      <ul class="dist">
+        <li>Casco antiguo de Altea <b>6 min</b></li>
+        <li>Playa más cercana <b>8 min</b></li>
+        <li>Colegio internacional <b>12 min</b></li>
+        <li>Puerto deportivo <b>10 min</b></li>
+        <li>Golf <b>15 min</b></li>
+        <li>Aeropuerto de Alicante <b>50 min</b></li>
+      </ul>
+      <p style="font-size:12.5px;color:var(--muted);margin-top:14px">Tiempos aproximados en coche, solo orientativos.</p>
+    </div>
+    <div class="mapcard reveal" aria-label="Plano de situación esquemático">
+      <svg viewBox="0 0 400 320" role="img">
+        <rect width="400" height="320" fill="#e7e1d3"/>
+        <path d="M0 70 C80 40 160 90 240 55 S360 30 400 60 V0 H0Z" fill="#cfc6b0"/>
+        <path d="M0 40 C90 10 170 60 250 25 S370 5 400 28 V0 H0Z" fill="#bdb299"/>
+        <path d="M0 250 C70 230 130 262 200 240 S330 218 400 236 V320 H0Z" fill="#7fb2c6"/>
+        <path d="M0 262 C80 246 140 272 210 254 S330 236 400 250" stroke="#a9cfdc" stroke-width="2" fill="none"/>
+        <path d="M-10 180 C80 170 160 200 250 170 S350 150 410 160" stroke="#fff" stroke-width="7" fill="none"/>
+        <path d="M-10 180 C80 170 160 200 250 170 S350 150 410 160" stroke="#d9cfbd" stroke-width="1" fill="none" stroke-dasharray="6 6"/>
+        <g transform="translate(120 205)"><circle r="16" fill="#a0522d" opacity=".18"/><circle r="7" fill="#a0522d"/></g>
+        <text x="138" y="230" font-family="Inter,Arial" font-size="13" font-weight="600" fill="#221f1b">Residencial Albada</text>
+        <g transform="translate(300 150)"><circle r="5" fill="#221f1b"/></g>
+        <text x="310" y="140" font-family="Inter,Arial" font-size="12" fill="#221f1b">Altea</text>
+        <text x="30" y="300" font-family="Inter,Arial" font-size="12" fill="#2b5d72" letter-spacing="3">MAR MEDITERRÁNEO</text>
+        <text x="18" y="30" font-family="Inter,Arial" font-size="11" fill="#5d5546" letter-spacing="2">SIERRA</text>
+        <text x="370" y="300" font-family="Inter,Arial" font-size="12" fill="#221f1b">N ↑</text>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<!-- ================================================================ CONTACTO -->
+<section id="contacto">
+  <div class="wrap split">
+    <div class="reveal">
+      <div class="eyebrow" style="color:#e7b394">Contacto</div>
+      <h2>Ven a conocer Albada</h2>
+      <p>Te enseñamos la parcela, los planos y la memoria de calidades, y te contamos la forma de pago: 10 % a la reserva, 20 % durante la obra y el 70 % a la entrega de llaves.</p>
+      <p style="margin-top:26px">Oficina de ventas · Altea<br>Lunes a sábado · 10:00 – 19:00</p>
+    </div>
+    <form id="form" class="reveal" novalidate>
+      <label>Nombre<input name="nombre" required autocomplete="name"></label>
+      <label>Teléfono<input name="tel" type="tel" autocomplete="tel"></label>
+      <label class="full">Email<input name="email" type="email" required autocomplete="email"></label>
+      <label class="full">Villa de interés<select name="villa" id="formVilla"><option value="">Cualquiera</option></select></label>
+      <label class="full">Mensaje<textarea name="msg" placeholder="¿Cuándo te viene bien visitar la parcela?"></textarea></label>
+      <label class="chk full"><input type="checkbox" required> Acepto que me contacten sobre esta promoción.</label>
+      <div class="full" style="grid-column:1/-1"><button class="btn btn-acc" type="submit">Solicitar visita</button></div>
+      <div id="formOk" role="status"></div>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div><b style="color:#e8e0d4;letter-spacing:4px">ALBADA</b> · Residencial · Altea (Alicante)</div>
+    <div class="disclaimer">Proyecto ficticio creado con fines de demostración. Las villas, los precios, las imágenes, las distancias y el formulario son ilustrativos y no contractuales. El formulario no envía datos.</div>
+  </div>
+</footer>
+
+<script>
+  // aviso si Three.js no llega desde el CDN
+  window.__ok = false;
+  setTimeout(() => { if (!window.__ok) document.getElementById('loadTxt').textContent = 'No se ha podido cargar el modelo 3D (sin conexión al CDN). El resto de la página funciona igual.'; }, 9000);
+</script>
+
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { Sky } from 'three/addons/objects/Sky.js';
+import { CSS2DRenderer, CSS2DObject } from 'three/addons/renderers/CSS2DRenderer.js';
+window.__ok = true;
+
+// ====================================================================================
+// DATOS DEL PROYECTO (Paso 1 · villa_data.json): mismas medidas que el plano.
+// x = Este, z = Sur (y del plano), y = altura. 1 unidad = 1 metro.
+// ====================================================================================
+const DATA = {"name":"Villa Albada","location":"Altea (Alicante) · Costa Blanca","style":"Mediterráneo contemporáneo","plot":{"w":30,"d":34,"note":"Parcela 30 × 34 m; villa a 8 m del lindero norte (calle); jardín y piscina al sur, hacia el mar"},"pool":{"r":[2,14.5,14,18.5],"depth":1.5},"floor_to_floor":3.15,"slab":0.3,"parapet":0.5,"terrace_parapet":1.0,"materials":{"render":"Revoco de cal blanco roto (#F2EEE6)","stone":"Zócalo y muro de mampostería en piedra caliza local (#CDBFA6)","wood":"Pérgola y lamas de madera de iroko (#8A5A3B)","frames":"Carpintería de aluminio bronce oscuro (#3A332C)","floor":"Pavimento de travertino claro (#E6DCCB)","roof":"Cubierta plana invertida con grava blanca"},"floors":[{"id":"PB","title":"PLANTA BAJA","level":0.0,"footprint":[0,0,16,10],"walls":[[0,0,16,0.3],[0,9.7,16,10],[0,0,0.3,10],[15.7,0,16,10],[11.7,0.3,12.0,9.7],[0.3,4.7,11.7,4.82],[12.0,4.7,15.7,4.82],[5.0,0.3,5.12,4.7],[7.0,0.3,7.12,4.7],[5.12,2.4,7.0,2.52],[12.0,2.4,15.7,2.52]],"openings":[{"type":"door_main","o":"h","a":8.2,"b":9.4,"c1":0,"c2":0.3,"swing":1,"hinge":"a","sill":0.0,"head":2.6},{"type":"window","o":"h","a":1.4,"b":3.9,"c1":0,"c2":0.3,"sill":1.05,"head":2.15},{"type":"window","o":"h","a":5.6,"b":6.5,"c1":0,"c2":0.3,"sill":1.5,"head":2.15},{"type":"sliding","o":"h","a":1.0,"b":5.0,"c1":9.7,"c2":10,"sill":0.0,"head":2.6},{"type":"sliding","o":"h","a":6.0,"b":11.0,"c1":9.7,"c2":10,"sill":0.0,"head":2.6},{"type":"sliding","o":"h","a":12.8,"b":14.9,"c1":9.7,"c2":10,"sill":0.0,"head":2.6},{"type":"window","o":"v","a":1.5,"b":3.5,"c1":0,"c2":0.3,"sill":1.05,"head":2.15},{"type":"window","o":"v","a":6.0,"b":8.5,"c1":0,"c2":0.3,"sill":0.0,"head":2.6},{"type":"door","o":"v","a":0.9,"b":1.8,"c1":15.7,"c2":16,"swing":1,"hinge":"a","sill":0.0,"head":2.1},{"type":"window","o":"v","a":3.0,"b":4.0,"c1":15.7,"c2":16,"sill":1.5,"head":2.15},{"type":"window","o":"v","a":6.2,"b":8.2,"c1":15.7,"c2":16,"sill":0.9,"head":2.4},{"type":"gap","o":"h","a":1.3,"b":3.7,"c1":4.7,"c2":4.82,"sill":0.0,"head":2.4},{"type":"gap","o":"h","a":7.6,"b":9.6,"c1":4.7,"c2":4.82,"sill":0.0,"head":2.4},{"type":"door","o":"v","a":0.9,"b":1.72,"c1":5.0,"c2":5.12,"swing":-1,"hinge":"a","sill":0.0,"head":2.1},{"type":"door","o":"v","a":3.4,"b":4.22,"c1":7.0,"c2":7.12,"swing":1,"hinge":"b","sill":0.0,"head":2.1},{"type":"door","o":"h","a":14.4,"b":15.22,"c1":4.7,"c2":4.82,"swing":-1,"hinge":"b","sill":0.0,"head":2.1},{"type":"door","o":"v","a":5.3,"b":6.12,"c1":11.7,"c2":12.0,"swing":1,"hinge":"a","sill":0.0,"head":2.1}],"rooms":[{"name":"Cocina","r":[0.3,0.3,5.0,4.7],"area":20.68},{"name":"Lavadero","r":[5.12,0.3,7.0,2.4],"wet":1,"area":3.95},{"name":"Aseo","r":[5.12,2.52,7.0,4.7],"wet":1,"area":4.1},{"name":"Vestíbulo","r":[7.12,0.3,10.5,4.7],"area":14.87},{"name":"Escalera","r":[10.5,0.3,11.7,4.7],"hide":1,"area":5.28},{"name":"Salón-comedor","r":[0.3,4.82,11.7,9.7],"area":55.63},{"name":"Instalaciones","r":[12.0,0.3,15.7,2.4],"wet":1,"area":7.77},{"name":"Baño 2","r":[12.0,2.52,15.7,4.7],"wet":1,"area":8.07},{"name":"Dormitorio 4","r":[12.0,4.82,15.7,9.7],"area":18.06}],"stair":{"r":[10.5,0.3,11.7,4.7],"risers":18,"dir":"S","label":"SUBE"},"extras":[{"kind":"porch","r":[0,10,12,13],"name":"Porche con pérgola de madera  12,00 × 3,00"}]},{"id":"P1","title":"PLANTA PRIMERA","level":3.15,"footprint":[0,0,12,10],"walls":[[0,0,12,0.3],[0,9.7,12,10],[0,0,0.3,10],[11.7,0,12,10],[3.0,0.3,3.12,4.7],[5.0,0.3,5.12,9.7],[7.0,0.3,7.12,4.7],[10.38,0.3,10.5,4.7],[0.3,4.7,5.0,4.82],[5.12,4.7,10.5,4.82],[5.12,6.02,11.7,6.14],[8.35,6.14,8.47,9.7]],"openings":[{"type":"window","o":"h","a":0.9,"b":2.4,"c1":0,"c2":0.3,"sill":1.5,"head":2.15},{"type":"window","o":"h","a":5.6,"b":6.5,"c1":0,"c2":0.3,"sill":1.5,"head":2.15},{"type":"window","o":"h","a":7.8,"b":9.8,"c1":0,"c2":0.3,"sill":0.9,"head":2.2},{"type":"window","o":"h","a":10.7,"b":11.5,"c1":0,"c2":0.3,"sill":0.3,"head":2.6},{"type":"sliding","o":"h","a":1.0,"b":4.3,"c1":9.7,"c2":10,"sill":0.0,"head":2.6},{"type":"sliding","o":"h","a":5.8,"b":7.7,"c1":9.7,"c2":10,"sill":0.0,"head":2.6},{"type":"sliding","o":"h","a":9.1,"b":11.0,"c1":9.7,"c2":10,"sill":0.0,"head":2.6},{"type":"window","o":"v","a":6.0,"b":8.5,"c1":0,"c2":0.3,"sill":0.9,"head":2.4},{"type":"window","o":"v","a":7.0,"b":8.6,"c1":11.7,"c2":12,"sill":0.9,"head":2.4},{"type":"door_glass","o":"v","a":5.0,"b":5.82,"c1":11.7,"c2":12.0,"swing":1,"hinge":"a","sill":0.0,"head":2.3},{"type":"door","o":"h","a":1.4,"b":2.22,"c1":4.7,"c2":4.82,"swing":-1,"hinge":"a","sill":0.0,"head":2.1},{"type":"door","o":"h","a":3.6,"b":4.42,"c1":4.7,"c2":4.82,"swing":-1,"hinge":"b","sill":0.0,"head":2.1},{"type":"door","o":"v","a":5.1,"b":5.92,"c1":5.0,"c2":5.12,"swing":-1,"hinge":"a","sill":0.0,"head":2.1},{"type":"door","o":"h","a":5.6,"b":6.42,"c1":4.7,"c2":4.82,"swing":-1,"hinge":"a","sill":0.0,"head":2.1},{"type":"door","o":"h","a":7.6,"b":8.42,"c1":4.7,"c2":4.82,"swing":-1,"hinge":"a","sill":0.0,"head":2.1},{"type":"door","o":"h","a":7.3,"b":8.12,"c1":6.02,"c2":6.14,"swing":1,"hinge":"b","sill":0.0,"head":2.1},{"type":"door","o":"h","a":9.4,"b":10.22,"c1":6.02,"c2":6.14,"swing":1,"hinge":"a","sill":0.0,"head":2.1}],"rooms":[{"name":"Baño principal","r":[0.3,0.3,3.0,4.7],"wet":1,"area":11.88},{"name":"Vestidor","r":[3.12,0.3,5.0,4.7],"area":8.27},{"name":"Dormitorio principal","r":[0.3,4.82,5.0,9.7],"area":22.94},{"name":"Baño 3","r":[5.12,0.3,7.0,4.7],"wet":1,"area":8.27},{"name":"Estudio","r":[7.12,0.3,10.38,4.7],"area":14.34},{"name":"Escalera","r":[10.5,0.3,11.7,4.7],"hide":1,"area":5.28},{"name":"Distribuidor","r":[5.12,4.82,11.7,6.02],"area":7.9},{"name":"Dormitorio 2","r":[5.12,6.14,8.35,9.7],"area":11.5},{"name":"Dormitorio 3","r":[8.47,6.14,11.7,9.7],"area":11.5}],"stair":{"r":[10.5,0.3,11.7,4.7],"risers":18,"dir":"N","label":"BAJA"},"extras":[{"kind":"terrace","r":[12.0,0,16,10],"name":"Terraza transitable","sub":"sobre Dormitorio 4 · 3,85 × 9,70"},{"kind":"pergola_below","r":[0,10,12,13],"name":"Pérgola del porche (en PB)"}]}]};
+const FTF = DATA.floor_to_floor, SLAB = DATA.slab, HC = FTF - SLAB, TERRAIN = -0.15;
+const PLOT = [-7, -8, 23, 26];                                  // parcela 30 × 34 m (coordenadas locales de cada villa)
+const POOL = DATA.pool.r;
+const POOL_OUT = [POOL[0] - 0.35, POOL[1] - 0.35, POOL[2] + 0.35, POOL[3] + 0.35];
+
+// --- la promoción: el mismo proyecto en tres parcelas contiguas (precios inventados)
+const VILLAS = [
+  { id: 'A', ox: 0,  status: 'Disponible', price: 1195000, orient: 'Sur · Oeste libre', note: 'Parcela oeste · atardeceres sobre la sierra' },
+  { id: 'B', ox: 30, status: 'Reservada',  price: 1150000, orient: 'Sur',               note: 'Parcela central · la más equilibrada' },
+  { id: 'C', ox: 60, status: 'Disponible', price: 1260000, orient: 'Sur · Este libre',  note: 'Parcela de esquina · máxima privacidad' },
+];
+const CENTER_X = 38;                                             // centro de las tres parcelas
+const sum = a => a.reduce((s, x) => s + x, 0);
+const UTIL = { PB: sum(DATA.floors[0].rooms.map(r => r.area)), P1: sum(DATA.floors[1].rooms.map(r => r.area)) };
+const TERRACE = { name: 'Terraza', r: [12.0, 0.15, 15.85, 9.85], area: 37.35, orient: 'Sur · Este · Norte (abierta)' };
+const BUILT = 280;
+
+// --- zonas seleccionables por planta (estancias del plano + exteriores)
+function orientOf(F, r) {
+  const fpW = F.footprint[2], fpD = F.footprint[3], sides = new Set();
+  for (const op of F.openings) {
+    if (op.type === 'gap') continue;
+    const ext = op.o === 'h' ? (op.c1 <= 0.01 ? 'Norte' : op.c2 >= fpD - 0.01 ? 'Sur' : null)
+                             : (op.c1 <= 0.01 ? 'Oeste' : op.c2 >= fpW - 0.01 ? 'Este' : null);
+    if (!ext) continue;
+    const [a0, a1] = op.o === 'h' ? [r[0], r[2]] : [r[1], r[3]];
+    const across = op.o === 'h' ? (ext === 'Norte' ? r[1] < 0.5 : r[3] > fpD - 0.5) : (ext === 'Oeste' ? r[0] < 0.5 : r[2] > fpW - 0.5);
+    if (across && op.a < a1 && op.b > a0) sides.add(ext);
+  }
+  const order = ['Sur', 'Este', 'Oeste', 'Norte'];
+  const out = order.filter(s => sides.has(s));
+  return out.length ? out.join(' · ') + (sides.has('Sur') ? ' (vistas al mar)' : '') : 'Interior';
+}
+const ZONES = { PB: [], P1: [], EXT: [] };
+for (const F of DATA.floors) {
+  for (const rm of F.rooms) if (rm.name !== 'Escalera')
+    ZONES[F.id].push({ name: rm.name, r: rm.r, area: rm.area, y: F.level, orient: orientOf(F, rm.r), floor: F.id });
+}
+ZONES.P1.push({ ...TERRACE, y: FTF, floor: 'P1' });
+const gardenArea = 30 * 34 - 16 * 10 - 12 * 3 - 18 * 8.5 - 2.4 * 8;
+ZONES.EXT.push(
+  { name: 'Jardín', r: PLOT, holes: [[0, 0, 16, 10], [0, 10, 12, 13], [-1, 13, 17, 21.5], [7.6, -7.9, 10, 0]], area: gardenArea, approx: true, y: TERRAIN, orient: 'Todo el perímetro', floor: 'EXT' },
+  { name: 'Porche con pérgola', r: [0, 10, 12, 13], area: 36, y: 0, orient: 'Sur (vistas al mar)', floor: 'EXT' },
+  { name: 'Playa de piscina', r: [-1, 13, 17, 21.5], holes: [POOL_OUT], area: 18 * 8.5 - (POOL_OUT[2] - POOL_OUT[0]) * (POOL_OUT[3] - POOL_OUT[1]), y: TERRAIN + 0.012, orient: 'Sur (vistas al mar)', floor: 'EXT' },
+  { name: 'Piscina', r: POOL, area: (POOL[2] - POOL[0]) * (POOL[3] - POOL[1]), y: TERRAIN - 0.11, orient: 'Sur', floor: 'EXT', extra: 'Lámina de agua 12 × 4 m · 1,50 m de profundidad' },
+  { name: 'Acceso', r: [7.6, -7.9, 10, 0], area: 2.4 * 8, y: TERRAIN + 0.01, orient: 'Norte (calle)', floor: 'EXT', extra: 'Camino de grava desde la cancela' },
+);
+const LEVEL_NAME = { villa: 'Villa completa', PB: 'Planta baja', P1: 'Planta primera', EXT: 'Exterior' };
+
+// --- formatos
+const nf2 = new Intl.NumberFormat('es-ES', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const nf0 = new Intl.NumberFormat('es-ES', { maximumFractionDigits: 0, useGrouping: 'always' });
+const m2 = (a, approx) => (approx ? '≈ ' + nf0.format(Math.round(a / 5) * 5) : nf2.format(a)) + ' m²';
+const eur = p => nf0.format(p) + ' €';
+const dims = r => nf2.format(r[2] - r[0]) + ' × ' + nf2.format(r[3] - r[1]) + ' m';
+const tagCls = s => s === 'Disponible' ? 'tag' : s === 'Reservada' ? 'tag res' : 'tag sold';
+const V = id => VILLAS.find(v => v.id === id);
+
+// ====================================================================================
+// RENDERER / ESCENA
+// ====================================================================================
+const viewer = document.getElementById('viewer');
+const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+viewer.prepend(renderer.domElement);
+const labelRenderer = new CSS2DRenderer();
+Object.assign(labelRenderer.domElement.style, { position: 'absolute', inset: '0', pointerEvents: 'none', zIndex: 2 });
+viewer.insertBefore(labelRenderer.domElement, document.getElementById('crumbs'));
+
+const scene = new THREE.Scene();
+scene.fog = new THREE.Fog(0xcfd9e0, 220, 1000);
+const camera = new THREE.PerspectiveCamera(40, 1, 0.1, 5000);
+const controls = new OrbitControls(camera, renderer.domElement);
+controls.enableDamping = true; controls.dampingFactor = 0.08;
+controls.minDistance = 4; controls.maxDistance = 240; controls.maxPolarAngle = Math.PI * 0.495;
+
+function resize() {
+  const w = viewer.clientWidth, h = viewer.clientHeight;
+  if (!w || !h) return;
+  camera.aspect = w / h; camera.updateProjectionMatrix();
+  renderer.setSize(w, h); labelRenderer.setSize(w, h);
+}
+new ResizeObserver(resize).observe(viewer);
+resize();
+
+// ------------------------------------------------------------------ utilidades
+let seed = 7;
+const rnd = () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed);
+  t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+function canvasTex(size, draw, mPerTile) {
+  const c = document.createElement('canvas'); c.width = c.height = size; draw(c.getContext('2d'), size);
+  const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.colorSpace = THREE.SRGBColorSpace;
+  t.anisotropy = renderer.capabilities.getMaxAnisotropy(); t.repeat.set(1 / mPerTile, 1 / mPerTile); return t;
+}
+function noise(g, s, base, amp, n = 9000, r = 2) {
+  g.fillStyle = base; g.fillRect(0, 0, s, s);
+  for (let i = 0; i < n; i++) { const v = (rnd() - .5) * amp; g.fillStyle = v > 0 ? `rgba(255,255,255,${v})` : `rgba(0,0,0,${-v})`;
+    g.fillRect(rnd() * s, rnd() * s, r * rnd() + .5, r * rnd() + .5); }
+}
+// ------------------------------------------------------------------ texturas y materiales (mismos que el Paso 2)
+const texRender = canvasTex(256, (g, s) => noise(g, s, '#f2eee6', 0.06, 7000, 2), 2.0);
+const texStone = canvasTex(512, (g, s) => {
+  g.fillStyle = '#8f8170'; g.fillRect(0, 0, s, s); let y = 0;
+  while (y < s) { const h = 38 + rnd() * 34; let x = -rnd() * 40;
+    while (x < s) { const w = 50 + rnd() * 80; g.fillStyle = `hsl(${32 + rnd() * 10},${18 + rnd() * 12}%,${62 + rnd() * 16}%)`;
+      g.beginPath(); g.moveTo(x + 3 + rnd() * 5, y + 3 + rnd() * 4); g.lineTo(x + w - 3 - rnd() * 5, y + 3 + rnd() * 4);
+      g.lineTo(x + w - 3 - rnd() * 5, y + h - 3 - rnd() * 4); g.lineTo(x + 3 + rnd() * 5, y + h - 3 - rnd() * 4); g.closePath(); g.fill();
+      for (let k = 0; k < 40; k++) { g.fillStyle = `rgba(0,0,0,${rnd() * .08})`; g.fillRect(x + rnd() * w, y + rnd() * h, 3, 3); }
+      x += w; } y += h; }
+  g.drawImage(g.canvas, 0, 0, s, 8, 0, s - 8, s, 8);
+}, 1.6);
+const texWood = canvasTex(256, (g, s) => { g.fillStyle = '#8a5a3b'; g.fillRect(0, 0, s, s);
+  for (let i = 0; i < 160; i++) { const x = rnd() * s; g.strokeStyle = `rgba(${rnd() > .5 ? '40,20,10' : '200,150,110'},${.05 + rnd() * .12})`;
+    g.lineWidth = .5 + rnd() * 2; g.beginPath(); g.moveTo(0, x); g.bezierCurveTo(s * .3, x + rnd() * 6 - 3, s * .6, x + rnd() * 6 - 3, s, x); g.stroke(); } }, 0.8);
+const texTile = canvasTex(512, (g, s) => { const n = 4, cs = s / n;
+  for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) { g.fillStyle = `hsl(38,${22 + rnd() * 10}%,${84 + rnd() * 5}%)`; g.fillRect(i * cs, j * cs, cs, cs);
+    for (let k = 0; k < 60; k++) { g.strokeStyle = `rgba(150,120,80,${rnd() * .12})`; g.lineWidth = 1; const yy = j * cs + rnd() * cs;
+      g.beginPath(); g.moveTo(i * cs, yy); g.lineTo(i * cs + cs, yy + rnd() * 6 - 3); g.stroke(); } }
+  g.strokeStyle = 'rgba(120,100,80,.45)'; g.lineWidth = 2;
+  for (let i = 0; i <= n; i++) { g.beginPath(); g.moveTo(i * cs, 0); g.lineTo(i * cs, s); g.stroke(); g.beginPath(); g.moveTo(0, i * cs); g.lineTo(s, i * cs); g.stroke(); } }, 2.4);
+const texLawn = canvasTex(256, (g, s) => noise(g, s, '#7f8f4e', 0.16, 14000, 2), 3);
+const texGravel = canvasTex(256, (g, s) => noise(g, s, '#d9d3c5', 0.25, 16000, 2), 1.5);
+const texGround = canvasTex(256, (g, s) => noise(g, s, '#b7a47c', 0.18, 12000, 3), 12);
+const texDeck = canvasTex(256, (g, s) => { for (let i = 0; i < 8; i++) { g.fillStyle = `hsl(24,${35 + rnd() * 10}%,${36 + rnd() * 8}%)`; g.fillRect(i * 32, 0, 32, s);
+  g.fillStyle = 'rgba(0,0,0,.35)'; g.fillRect(i * 32, 0, 2, s); } }, 1.15);
+const texPool = canvasTex(256, (g, s) => { g.fillStyle = '#9fd6df'; g.fillRect(0, 0, s, s); g.strokeStyle = 'rgba(255,255,255,.5)'; g.lineWidth = 2;
+  for (let i = 0; i <= 8; i++) { g.beginPath(); g.moveTo(i * 32, 0); g.lineTo(i * 32, s); g.stroke(); g.beginPath(); g.moveTo(0, i * 32); g.lineTo(s, i * 32); g.stroke(); } }, 1.0);
+const std = o => new THREE.MeshStandardMaterial(o);
+const M = {
+  render: std({ color: 0xffffff, map: texRender, roughness: 0.92 }), stone: std({ color: 0xffffff, map: texStone, roughness: 1 }),
+  wood: std({ color: 0xffffff, map: texWood, roughness: 0.75 }), frame: std({ color: 0x3a332c, roughness: 0.45, metalness: 0.5 }),
+  glass: new THREE.MeshPhysicalMaterial({ color: 0x9fbccb, roughness: 0.04, metalness: 0.1, transparent: true, opacity: 0.38, envMapIntensity: 2.2, side: THREE.DoubleSide, depthWrite: false }),
+  floor: std({ color: 0xffffff, map: texTile, roughness: 0.55 }), door: std({ color: 0xf5f2ec, roughness: 0.6 }),
+  gravel: std({ color: 0xffffff, map: texGravel, roughness: 1 }), lawn: std({ color: 0xffffff, map: texLawn, roughness: 1 }),
+  ground: std({ color: 0xffffff, map: texGround, roughness: 1 }), deck: std({ color: 0xffffff, map: texDeck, roughness: 0.8 }),
+  pool: std({ color: 0xffffff, map: texPool, roughness: 0.4 }),
+  water: new THREE.MeshPhysicalMaterial({ color: 0x2aa3c2, roughness: 0.05, transparent: true, opacity: 0.72, envMapIntensity: 1.5 }),
+  coping: std({ color: 0xece5d7, roughness: 0.8 }), sea: std({ color: 0x1f6f93, roughness: 0.25, metalness: 0.1 }),
+  hill: std({ color: 0x8c8a6f, roughness: 1, flatShading: true }), olive: std({ color: 0x7c8a5c, roughness: 1, flatShading: true }),
+  cypress: std({ color: 0x3c4a2c, roughness: 1, flatShading: true }), trunk: std({ color: 0x5b4a3a, roughness: 1 }),
+  shrub: std({ color: 0x8b8f62, roughness: 1, flatShading: true }), lavender: std({ color: 0x8c7bb0, roughness: 1, flatShading: true }),
+};
+function boxGeo(w, h, d) {
+  const g = new THREE.BoxGeometry(w, h, d), uv = g.attributes.uv, dm = [[d, h], [d, h], [w, d], [w, d], [w, h], [w, h]];
+  for (let f = 0; f < 6; f++) for (let i = 0; i < 4; i++) { const k = f * 4 + i; uv.setXY(k, uv.getX(k) * dm[f][0], uv.getY(k) * dm[f][1]); }
+  return g;
+}
+function box(x1, x2, y1, y2, z1, z2, mat, parent, shadow = true) {
+  const m = new THREE.Mesh(boxGeo(Math.abs(x2 - x1), Math.abs(y2 - y1), Math.abs(z2 - z1)), mat);
+  m.position.set((x1 + x2) / 2, (y1 + y2) / 2, (z1 + z2) / 2); m.castShadow = shadow; m.receiveShadow = true; parent.add(m); return m;
+}
+function rectPath(r, P = THREE.Shape) { const s = new P(); s.moveTo(r[0], -r[1]); s.lineTo(r[2], -r[1]); s.lineTo(r[2], -r[3]); s.lineTo(r[0], -r[3]); s.closePath(); return s; }
+function flatGeo(r, holes) { const sh = rectPath(r); holes.forEach(h => sh.holes.push(rectPath(h, THREE.Path))); const g = new THREE.ShapeGeometry(sh); g.rotateX(-Math.PI / 2); return g; }
+function flat(r, holes, y, mat, parent) { const m = new THREE.Mesh(flatGeo(r, holes), mat); m.position.y = y; m.receiveShadow = true; parent.add(m); return m; }
+function slab(r, holes, y0, y1, mat, parent) {
+  const sh = rectPath(r); holes.forEach(h => sh.holes.push(rectPath(h, THREE.Path)));
+  const g = new THREE.ExtrudeGeometry(sh, { depth: y1 - y0, bevelEnabled: false }); g.rotateX(-Math.PI / 2);
+  const m = new THREE.Mesh(g, mat); m.position.y = y0; m.castShadow = m.receiveShadow = true; parent.add(m); return m;
+}
+
+// ====================================================================================
+// VILLA PROTOTIPO (se construye una vez desde el plano y se clona en las 3 parcelas)
+// ====================================================================================
+const proto = new THREE.Group();
+const PG = { PB: new THREE.Group(), P1: new THREE.Group(), roof: new THREE.Group(), plot: new THREE.Group() };
+for (const [k, g] of Object.entries(PG)) { g.name = k; proto.add(g); }
+const EPS = 1e-6;
+
+function buildFloor(F) {
+  const base = F.level, grp = PG[F.id], fp = F.footprint;
+  const isExt = w => w[0] <= fp[0] + EPS || w[2] >= fp[2] - EPS || w[1] <= fp[1] + EPS || w[3] >= fp[3] - EPS;
+  for (const w of F.walls) {
+    const horiz = (w[2] - w[0]) >= (w[3] - w[1]), ext = isExt(w);
+    const ops = F.openings.filter(op => op.o === (horiz ? 'h' : 'v') &&
+      (horiz ? (op.c1 >= w[1] - EPS && op.c2 <= w[3] + EPS && op.a >= w[0] - EPS && op.b <= w[2] + EPS)
+             : (op.c1 >= w[0] - EPS && op.c2 <= w[2] + EPS && op.a >= w[1] - EPS && op.b <= w[3] + EPS))).sort((p, q) => p.a - q.a);
+    const s0 = horiz ? w[0] : w[1], s1 = horiz ? w[2] : w[3];
+    const matFor = (a, b) => (F.id === 'PB' && ext && (horiz ? (a + b) / 2 > 12 : w[0] >= 15.7 - EPS)) ? M.stone : M.render;
+    const seg = (a, b, h0, h1) => {
+      if (b - a < 0.005 || h1 - h0 < 0.005) return;
+      if (F.id === 'PB' && ext && horiz && a < 12 - EPS && b > 12 + EPS) { seg(a, 12, h0, h1); seg(12, b, h0, h1); return; }
+      if (horiz) box(a, b, base + h0, base + h1, w[1], w[3], matFor(a, b), grp); else box(w[0], w[2], base + h0, base + h1, a, b, matFor(a, b), grp);
+    };
+    let cur = s0;
+    for (const op of ops) { seg(cur, op.a, 0, HC); if (op.sill > 0) seg(op.a, op.b, 0, op.sill); if (op.head < HC) seg(op.a, op.b, op.head, HC);
+      fillOpening(op, base, grp, ext); cur = op.b; }
+    seg(cur, s1, 0, HC);
+  }
+}
+function fillOpening(op, base, grp, ext) {
+  const { o, a, b, c1, c2, sill, head } = op, cm = (c1 + c2) / 2, ft = 0.06, fd = 0.09;
+  const B = (s0, s1, h0, h1, t0, t1, mat, sh = true) => o === 'h' ? box(s0, s1, base + h0, base + h1, t0, t1, mat, grp, sh) : box(t0, t1, base + h0, base + h1, s0, s1, mat, grp, sh);
+  const frame = h0 => { B(a, b, head - ft, head, cm - fd / 2, cm + fd / 2, M.frame);
+    if (h0 > 0 || op.type !== 'door_main') B(a, b, h0, h0 + ft, cm - fd / 2, cm + fd / 2, M.frame);
+    B(a, a + ft, h0, head, cm - fd / 2, cm + fd / 2, M.frame); B(b - ft, b, h0, head, cm - fd / 2, cm + fd / 2, M.frame); };
+  if (op.type === 'window') { frame(sill); B(a + ft, b - ft, sill + ft, head - ft, cm - 0.01, cm + 0.01, M.glass, false);
+    if (ext && sill > 0.3) { const out = c1 < 0.01 ? [c1 - 0.04, c1 + 0.12] : [c2 - 0.12, c2 + 0.04]; B(a - 0.03, b + 0.03, sill - 0.04, sill, out[0], out[1], M.coping); }
+  } else if (op.type === 'sliding') { frame(0); const mid = (a + b) / 2; B(mid - 0.035, mid + 0.035, 0, head, cm - fd / 2, cm + fd / 2, M.frame);
+    B(a + ft, mid + 0.03, ft, head - ft, cm - 0.03, cm - 0.01, M.glass, false); B(mid - 0.03, b - ft, ft, head - ft, cm + 0.01, cm + 0.03, M.glass, false);
+  } else if (op.type === 'door_glass') { frame(0); B(a + ft, b - ft, ft, head - ft, cm - 0.01, cm + 0.01, M.glass, false);
+  } else if (op.type === 'door_main' || (op.type === 'door' && ext)) { frame(0); B(a + ft, b - ft, 0, head - ft, cm - 0.035, cm + 0.035, M.wood);
+    const hx = op.type === 'door_main' ? b - 0.25 : b - 0.15, outSide = c1 < 0.01 ? cm - 0.07 : cm + 0.07;
+    B(hx - 0.02, hx + 0.02, 0.6, op.type === 'door_main' ? 1.9 : 1.15, outSide - 0.02, outSide + 0.02, M.frame);
+  } else if (op.type === 'door') { const w = b - a, t = 0.04, hinge = op.hinge === 'a' ? a : b, face = op.swing > 0 ? c2 : c1;
+    const s0 = op.hinge === 'a' ? hinge : hinge - t, t0 = Math.min(face, face + op.swing * w), t1 = Math.max(face, face + op.swing * w);
+    B(s0, s0 + t, 0, head, t0, t1, M.door); }
+}
+DATA.floors.forEach(buildFloor);
+const STAIR = DATA.floors[0].stair.r;
+box(-0.08, 16.08, -0.6, -0.01, -0.08, 10.08, M.stone, PG.PB);
+flat([0.3, 0.3, 15.7, 9.7], [], 0.002, M.floor, PG.PB);
+slab([0, 0, 16, 10], [STAIR], HC, FTF, M.render, PG.P1);
+flat([0.3, 0.3, 11.7, 9.7], [STAIR], FTF + 0.002, M.floor, PG.P1);
+flat([12.0, 0.15, 15.85, 9.85], [], FTF + 0.003, M.floor, PG.P1);
+const TP = DATA.terrace_parapet;
+box(15.85, 16, FTF, FTF + TP, 0, 10, M.stone, PG.P1); box(12, 15.85, FTF, FTF + TP, 0, 0.15, M.stone, PG.P1); box(12, 15.85, FTF, FTF + TP, 9.85, 10, M.stone, PG.P1);
+const R0 = FTF + HC, PAR = DATA.parapet;
+slab([0, 0, 12, 10], [], R0, R0 + SLAB, M.render, PG.roof);
+box(0, 12, R0 + SLAB, R0 + SLAB + PAR, 0, 0.3, M.render, PG.roof); box(0, 12, R0 + SLAB, R0 + SLAB + PAR, 9.7, 10, M.render, PG.roof);
+box(0, 0.3, R0 + SLAB, R0 + SLAB + PAR, 0.3, 9.7, M.render, PG.roof); box(11.7, 12, R0 + SLAB, R0 + SLAB + PAR, 0.3, 9.7, M.render, PG.roof);
+flat([0.3, 0.3, 11.7, 9.7], [], R0 + SLAB + 0.05, M.gravel, PG.roof);
+for (const [x1, x2, z1, z2] of [[-0.03, 12.03, -0.03, 0.33], [-0.03, 12.03, 9.67, 10.03], [-0.03, 0.33, 0.33, 9.67], [11.67, 12.03, 0.33, 9.67]])
+  box(x1, x2, R0 + SLAB + PAR, R0 + SLAB + PAR + 0.04, z1, z2, M.coping, PG.roof);
+{ const st = DATA.floors[0].stair, r = st.r, n = st.risers, rise = FTF / n, tread = (r[3] - r[1]) / (n - 1);
+  for (let i = 0; i < n - 1; i++) box(r[0], r[2], 0, (i + 1) * rise, r[1] + i * tread, r[1] + (i + 1) * tread, M.floor, PG.PB); }
+
+// --- parcela de cada villa
+{
+  const S = PG.plot;
+  flat(PLOT, [POOL], TERRAIN, M.lawn, S);
+  flat([-1, 13, 17, 21.5], [POOL_OUT], TERRAIN + 0.012, M.floor, S);
+  box(POOL_OUT[0], POOL_OUT[2], TERRAIN, TERRAIN + 0.05, POOL_OUT[1], POOL[1], M.coping, S); box(POOL_OUT[0], POOL_OUT[2], TERRAIN, TERRAIN + 0.05, POOL[3], POOL_OUT[3], M.coping, S);
+  box(POOL_OUT[0], POOL[0], TERRAIN, TERRAIN + 0.05, POOL[1], POOL[3], M.coping, S); box(POOL[2], POOL_OUT[2], TERRAIN, TERRAIN + 0.05, POOL[1], POOL[3], M.coping, S);
+  const PD = DATA.pool.depth;
+  box(POOL[0], POOL[2], TERRAIN - PD - 0.1, TERRAIN - PD, POOL[1], POOL[3], M.pool, S);
+  box(POOL[0] - 0.1, POOL[0], TERRAIN - PD, TERRAIN, POOL[1], POOL[3], M.pool, S); box(POOL[2], POOL[2] + 0.1, TERRAIN - PD, TERRAIN, POOL[1], POOL[3], M.pool, S);
+  box(POOL[0], POOL[2], TERRAIN - PD, TERRAIN, POOL[1] - 0.1, POOL[1], M.pool, S); box(POOL[0], POOL[2], TERRAIN - PD, TERRAIN, POOL[3], POOL[3] + 0.1, M.pool, S);
+  flat(POOL, [], TERRAIN - 0.12, M.water, S);
+  flat([7.6, -8, 10.0, 0], [], TERRAIN + 0.01, M.gravel, S);
+  box(0, 12, TERRAIN, 0, 10, 13, M.deck, S);
+  for (const x of [0.075, 6, 11.925]) box(x - 0.075, x + 0.075, 0, HC, 12.85, 13, M.wood, S);
+  box(0, 12, HC - 0.25, HC, 12.85, 13, M.wood, S); box(0, 12, HC - 0.25, HC, 10.0, 10.12, M.wood, S);
+  for (let i = 0; i <= 12; i++) box(Math.max(0, i - 0.04), Math.min(12, i + 0.04), HC - 0.22, HC, 10.12, 12.85, M.wood, S);
+  for (let z = 10.15; z < 12.9; z += 0.2) box(0, 12, HC, HC + 0.05, z, z + 0.07, M.wood, S);
+  const WALLH = 1.2;
+  box(-7.2, 7.8, TERRAIN, WALLH, -8.2, -7.8, M.stone, S); box(10.0, 23.2, TERRAIN, WALLH, -8.2, -7.8, M.stone, S);
+  box(-7.2, -6.8, TERRAIN, WALLH, -7.8, 26.2, M.stone, S); box(22.8, 23.2, TERRAIN, WALLH, -7.8, 26.2, M.stone, S);
+  box(-6.8, 22.8, TERRAIN, 0.6, 25.8, 26.2, M.stone, S);
+  box(7.5, 7.8, TERRAIN, 1.6, -8.25, -7.75, M.render, S); box(10.0, 10.3, TERRAIN, 1.6, -8.25, -7.75, M.render, S);
+  const olive = (x, z, s = 1) => { const g = new THREE.Group();
+    const tr = new THREE.Mesh(new THREE.CylinderGeometry(0.12 * s, 0.22 * s, 1.6 * s, 7), M.trunk); tr.position.y = 0.8 * s; tr.rotation.z = (rnd() - .5) * .3; tr.castShadow = true; g.add(tr);
+    for (let i = 0; i < 6; i++) { const c = new THREE.Mesh(new THREE.IcosahedronGeometry((0.8 + rnd() * .5) * s, 1), M.olive);
+      c.position.set((rnd() - .5) * 2 * s, (1.9 + rnd() * .9) * s, (rnd() - .5) * 2 * s); c.scale.y = 0.7; c.castShadow = c.receiveShadow = true; g.add(c); }
+    g.position.set(x, TERRAIN, z); S.add(g); };
+  const cypress = (x, z, h = 7) => { const c = new THREE.Mesh(new THREE.ConeGeometry(0.65, h, 8, 3), M.cypress); c.position.set(x, TERRAIN + h / 2 + 0.3, z); c.castShadow = true; S.add(c); };
+  const bush = (x, z, r = 0.5, mat = M.shrub) => { const b = new THREE.Mesh(new THREE.IcosahedronGeometry(r, 1), mat); b.position.set(x, TERRAIN + r * 0.6, z); b.scale.y = 0.7; b.castShadow = true; S.add(b); };
+  for (let z = -6; z <= 24; z += 4.5) { cypress(-5.8, z, 6.5 + rnd() * 2); cypress(21.8, z, 6.5 + rnd() * 2); }
+  [[-3, 3, 1.1], [19.5, -4, 1.2], [19.2, 15, 1], [-3.2, 17.5, 1.15], [3, 24, 0.9], [16.5, 23.5, 1], [3.5, -5, 1.05], [14, -5.2, 0.95]].forEach(([x, z, s]) => olive(x, z, s));
+  for (let x = 0.5; x < 7.4; x += 0.7) bush(x, -0.8, 0.35, M.lavender);
+  for (let x = 10.3; x < 15.7; x += 0.7) bush(x, -0.8, 0.35, M.lavender);
+  for (let i = 0; i < 14; i++) bush(-4 + rnd() * 2, -5 + rnd() * 28, 0.4 + rnd() * .4);
+  for (let i = 0; i < 14; i++) bush(18.5 + rnd() * 3, -5 + rnd() * 28, 0.4 + rnd() * .4);
+}
+
+// --- tres villas: clones del prototipo (comparten geometría y materiales)
+const ACC = new THREE.Color(0xa0522d);
+for (const v of VILLAS) {
+  const g = proto.clone(true); g.position.x = v.ox; scene.add(g);
+  v.g = g; v.PB = g.getObjectByName('PB'); v.P1 = g.getObjectByName('P1'); v.roof = g.getObjectByName('roof');
+  // volumen invisible para seleccionar la villa haciendo clic en cualquier punto de su parcela
+  const pick = new THREE.Mesh(new THREE.BoxGeometry(30, 8, 34), new THREE.MeshBasicMaterial({ visible: false }));
+  pick.position.set(v.ox + 8, 3.5, 9); pick.userData.villa = v.id; scene.add(pick); v.pick = pick;
+  // marco resaltado sobre los muros de lindero
+  const fr = new THREE.Group(), fm = new THREE.MeshBasicMaterial({ color: ACC, transparent: true, opacity: 0.95 });
+  const bar = (x1, x2, z1, z2, y) => { const b = new THREE.Mesh(new THREE.BoxGeometry(x2 - x1, 0.08, z2 - z1), fm); b.position.set((x1 + x2) / 2, y, (z1 + z2) / 2); fr.add(b); };
+  bar(-7.25, 23.25, -8.25, -7.75, 1.26); bar(-7.25, -6.75, -8.25, 26.25, 1.26); bar(22.75, 23.25, -8.25, 26.25, 1.26); bar(-7.25, 23.25, 25.75, 26.25, 0.66);
+  fr.position.x = v.ox; fr.visible = false; scene.add(fr); v.frame = fr; v.frameMat = fm;
+  // etiqueta flotante
+  const el = document.createElement('div'); el.className = 'pin';
+  el.innerHTML = `<i>${v.id}</i><span>Villa ${v.id}<em>${v.status} · ${eur(v.price)}</em></span>`;
+  el.addEventListener('click', e => { e.stopPropagation(); go({ v: v.id, l: 'villa', z: null }); });
+  const pin = new CSS2DObject(el); pin.position.set(v.ox + 8, 11, 5); scene.add(pin); v.pinEl = el;
+}
+
+// --- entorno común: ladera, mar y sierra
+{
+  flat([-1192, -1200, 1268, 60], [[-7, -8, 83, 26]], -0.25, M.ground, scene);
+  const sea = new THREE.Mesh(new THREE.PlaneGeometry(4000, 2000).rotateX(-Math.PI / 2), M.sea); sea.position.set(CENTER_X, -2.5, 1060); scene.add(sea);
+  const cliff = new THREE.Mesh(new THREE.PlaneGeometry(2400, 6).rotateX(-0.6), M.ground); cliff.position.set(CENTER_X, -1.4, 61.2); scene.add(cliff);
+  for (let i = 0; i < 11; i++) { const h = 60 + rnd() * 120, r = 120 + rnd() * 160;
+    const m = new THREE.Mesh(new THREE.ConeGeometry(r, h, 7, 1), M.hill); m.position.set(-560 + i * 130 + rnd() * 60, h / 2 - 2, -380 - rnd() * 200); scene.add(m); }
+  // calle de acceso al norte
+  const road = new THREE.Mesh(new THREE.PlaneGeometry(400, 7).rotateX(-Math.PI / 2), std({ color: 0x8d8880, roughness: 0.95 }));
+  road.position.set(CENTER_X, -0.22, -12.5); road.receiveShadow = true; scene.add(road);
+}
+
+// ------------------------------------------------------------------ cielo y sol (18:00, verano)
+const sky = new Sky(); sky.scale.setScalar(4500); scene.add(sky);
+const skyScene = new THREE.Scene(); const sky2 = new Sky(); sky2.material = sky.material; sky2.scale.setScalar(4500); skyScene.add(sky2);
+Object.assign(sky.material.uniforms.turbidity, { value: 5 }); sky.material.uniforms.rayleigh.value = 1.4;
+sky.material.uniforms.mieCoefficient.value = 0.004; sky.material.uniforms.mieDirectionalG.value = 0.8;
+const hemi = new THREE.HemisphereLight(0xdbe8f5, 0x8a7a5c, 0.9); scene.add(hemi);
+const sun = new THREE.DirectionalLight(0xffffff, 3.2); sun.castShadow = true; sun.shadow.mapSize.set(4096, 4096);
+Object.assign(sun.shadow.camera, { left: -56, right: 56, top: 40, bottom: -40, near: 1, far: 360 });
+sun.shadow.bias = -0.0004; sun.shadow.normalBias = 0.04;
+const sunT = new THREE.Object3D(); sunT.position.set(CENTER_X, 0, 9); scene.add(sunT); sun.target = sunT; scene.add(sun);
+{
+  const h = 18.0, t = (h - 6.8) / 14.4, el = THREE.MathUtils.degToRad(72 * Math.sin(Math.PI * t)), az = THREE.MathUtils.degToRad(62 + 236 * t);
+  const dir = new THREE.Vector3(Math.sin(az) * Math.cos(el), Math.sin(el), -Math.cos(az) * Math.cos(el));
+  sun.position.copy(sunT.position).addScaledVector(dir, 160); sky.material.uniforms.sunPosition.value.copy(dir);
+  const k = THREE.MathUtils.clamp(Math.sin(el) / Math.sin(THREE.MathUtils.degToRad(40)), 0, 1);
+  sun.color.set(0xffa766).lerp(new THREE.Color(0xfff4e2), k); sun.intensity = 1.2 + 2.4 * k; hemi.intensity = 0.45 + 0.55 * k;
+  renderer.toneMappingExposure = 0.42 + 0.18 * (1 - k);
+}
+const pmrem = new THREE.PMREMGenerator(renderer);
+scene.environment = pmrem.fromScene(skyScene).texture;
+
+// ====================================================================================
+// RESALTADO 3D: superficies de cada estancia/zona de la villa activa
+// ====================================================================================
+const overlay = new THREE.Group(); scene.add(overlay);
+const matZ = new THREE.MeshBasicMaterial({ color: 0xe0703c, transparent: true, opacity: 0.14, depthWrite: false, side: THREE.DoubleSide, polygonOffset: true, polygonOffsetFactor: -2 });
+const matH = matZ.clone(); matH.opacity = 0.3;
+const matS = matZ.clone(); matS.opacity = 0.42; matS.color.set(0xff8a4c);
+const matEdge = new THREE.LineBasicMaterial({ color: 0xa0522d, depthTest: false, transparent: true });
+function buildOverlay() {
+  overlay.clear();
+  if (!S.v || !ZONES[S.l]) return;
+  const v = V(S.v);
+  ZONES[S.l].forEach((z, i) => {
+    const m = new THREE.Mesh(flatGeo(z.r, z.holes || []), i === S.z ? matS : matZ);
+    m.position.set(v.ox, z.y + 0.03, 0); m.userData.zone = i; m.renderOrder = 5; overlay.add(m);
+    if (i === S.z) {   // contorno de la zona seleccionada, siempre visible
+      const r = z.r, y = z.y + 0.06, pts = [[r[0], r[1]], [r[2], r[1]], [r[2], r[3]], [r[0], r[3]], [r[0], r[1]]].map(([x, zz]) => new THREE.Vector3(v.ox + x, y, zz));
+      const ln = new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts), matEdge); ln.renderOrder = 6; ln.raycast = () => {}; overlay.add(ln);
+    }
+  });
+}
+
+// ====================================================================================
+// CÁMARA: vuelos suaves entre encuadres
+// ====================================================================================
+let fly = null;
+const ease = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+function flyTo(pos, tgt, dur = 1.5) {
+  if (dur <= 0) { camera.position.copy(pos); controls.target.copy(tgt); camera.lookAt(tgt); fly = null; return; }
+  fly = { p0: camera.position.clone(), t0: controls.target.clone(), p1: pos, t1: tgt, t: 0, dur, lift: Math.min(14, camera.position.distanceTo(pos) * 0.12) };
+  controls.enabled = false;
+}
+function shotFor(st) {
+  const P = (x, y, z) => new THREE.Vector3(x, y, z);
+  // la ficha ocupa la esquina inferior izquierda: el objetivo se desplaza para que el elemento quede arriba a la derecha
+  const narrow = viewer.clientWidth < 700, sh = (t, d) => narrow ? t : t.add(P(-d * 0.16, 0, d * 0.1));
+  if (!st.v) return { pos: P(CENTER_X + 14, 30, 92), tgt: sh(P(CENTER_X, 3, 6), 28) };
+  const ox = V(st.v).ox;
+  if (st.z != null && ZONES[st.l]) {
+    const z = ZONES[st.l][st.z], cx = ox + (z.r[0] + z.r[2]) / 2, cz = (z.r[1] + z.r[3]) / 2;
+    const size = Math.max(z.r[2] - z.r[0], z.r[3] - z.r[1]), d = Math.max(15, size * 1.9);
+    return { pos: P(cx + d * 0.25, z.y + d * 0.9, cz + d * 0.6), tgt: sh(P(cx, z.y, cz), d) };
+  }
+  if (st.l === 'PB' || st.l === 'P1') { const y = st.l === 'PB' ? 0 : FTF; return { pos: P(ox + 14, y + 23, 23), tgt: sh(P(ox + 8, y, 5.4), 26) }; }
+  if (st.l === 'EXT') return { pos: P(ox + 30, 36, 54), tgt: sh(P(ox + 8, 0, 9), 50) };
+  return { pos: P(ox + 36, 20, 40), tgt: sh(P(ox + 8, 2.2, 6), 40) };
+}
+
+// ====================================================================================
+// ESTADO + SINCRONIZACIÓN (3D · plano 2D · ficha · selector · URL)
+// ====================================================================================
+const S = { v: null, l: 'villa', z: null };
+function go(next, instant = false) {
+  Object.assign(S, next);
+  if (!S.v) { S.l = 'villa'; S.z = null; }
+  if (!ZONES[S.l]) S.z = null;
+  // visibilidad por villa: la activa se secciona según la planta elegida
+  for (const v of VILLAS) {
+    const act = v.id === S.v;
+    v.roof.visible = !(act && (S.l === 'PB' || S.l === 'P1'));
+    v.P1.visible = !(act && S.l === 'PB');
+    v.frame.visible = act;
+    v.pinEl.classList.toggle('on', act);
+    v.pinEl.classList.toggle('hide', act && S.l !== 'villa');
+  }
+  buildOverlay();
+  const s = shotFor(S); flyTo(s.pos, s.tgt, instant ? 0 : 1.5);
+  renderPlan(); renderCard(); renderUI();
+  const h = S.v ? `#v=${S.v}&l=${S.l}` + (S.z != null ? `&z=${S.z}` : '') : '';
+  if (h !== location.hash) history.replaceState(null, '', h || location.pathname + location.search);
+}
+window.ALBADA = { go, state: S, VILLAS, ZONES, camera, controls };
+
+// ------------------------------------------------------------------ PLANO 2D (SVG generado desde los mismos datos)
+const planEl = document.getElementById('plan');
+const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+function label(x, y, name, sub, w, h, max = 0.4) {
+  const fs = Math.max(0.2, Math.min(max, w / (name.length * 0.58), h / 2.6));
+  return `<text class="lbl" x="${x}" y="${y - fs * 0.15}" font-size="${fs}" font-weight="600">${esc(name)}` +
+         (sub ? `<tspan class="a" x="${x}" dy="${fs * 1.15}" font-weight="400" font-size="${fs * 0.86}">${sub}</tspan>` : '') + `</text>`;
+}
+function northAndScale(x, y, k = 1) {
+  return `<g transform="translate(${x} ${y}) scale(${k})"><path d="M0 -0.9 L0.38 0.35 L0 0.1 L-0.38 0.35Z" fill="#2b2723"/><text x="0" y="-1.05" font-size="0.42" class="lbl" font-weight="600">N</text></g>`;
+}
+function scaleBar(x, y, len, k = 1) {
+  let s = `<g transform="translate(${x} ${y})">`;
+  for (let i = 0; i < len; i++) s += `<rect x="${i}" y="0" width="1" height="${0.16 * k}" fill="${i % 2 ? '#fff' : '#2b2723'}" stroke="#2b2723" stroke-width="${0.03 * k}"/>`;
+  return s + `<text class="lbl" x="0" y="${0.62 * k}" font-size="${0.34 * k}">0</text><text class="lbl" x="${len}" y="${0.62 * k}" font-size="${0.34 * k}">${len} m</text></g>`;
+}
+function planFloor(L) {
+  const F = L === 'PB' ? DATA.floors[0] : DATA.floors[1];
+  let s = `<svg viewBox="-1.2 -1.7 18.4 13.6" xmlns="http://www.w3.org/2000/svg">`;
+  if (L === 'P1') s += `<rect x="0" y="0" width="16" height="10" fill="none" stroke="#c9bfb0" stroke-width="0.05" stroke-dasharray="0.2 0.15"/>`;
+  ZONES[L].forEach((z, i) => {
+    const r = z.r;
+    s += `<rect class="z${i === S.z ? ' on' : ''}" data-z="${i}" x="${r[0]}" y="${r[1]}" width="${r[2] - r[0]}" height="${r[3] - r[1]}"${z.name === 'Terraza' ? ' style="fill-opacity:.65"' : ''}><title>${esc(z.name)} · ${m2(z.area)}</title></rect>`;
+  });
+  // escalera
+  const st = F.stair.r; s += `<rect x="${st[0]}" y="${st[1]}" width="${st[2] - st[0]}" height="${st[3] - st[1]}" fill="#f1ece3"/>`;
+  for (let i = 1; i < 17; i++) { const y = st[1] + i * (st[3] - st[1]) / 17; s += `<line x1="${st[0]}" x2="${st[2]}" y1="${y}" y2="${y}" stroke="#b5aa9a" stroke-width="0.025"/>`; }
+  for (const w of F.walls) s += `<rect class="wall" x="${w[0]}" y="${w[1]}" width="${w[2] - w[0]}" height="${w[3] - w[1]}"/>`;
+  if (L === 'P1') s += `<rect class="wall" x="15.85" y="0" width="0.15" height="10" style="fill:#9c8f7d"/><rect class="wall" x="12" y="0" width="3.85" height="0.15" style="fill:#9c8f7d"/><rect class="wall" x="12" y="9.85" width="3.85" height="0.15" style="fill:#9c8f7d"/>`;
+  for (const op of F.openings) {
+    const [x, y, w, h] = op.o === 'h' ? [op.a, op.c1, op.b - op.a, op.c2 - op.c1] : [op.c1, op.a, op.c2 - op.c1, op.b - op.a];
+    s += `<rect class="gap" x="${x}" y="${y - 0.005}" width="${w}" height="${h + 0.01}"/>`;
+    if (op.type === 'window' || op.type === 'sliding' || op.type === 'door_glass')
+      s += op.o === 'h' ? `<line class="glass" x1="${x}" x2="${x + w}" y1="${y + h / 2}" y2="${y + h / 2}"/>` : `<line class="glass" y1="${y}" y2="${y + h}" x1="${x + w / 2}" x2="${x + w / 2}"/>`;
+    if (op.type === 'door' || op.type === 'door_main') {
+      const L2 = op.b - op.a;
+      s += op.o === 'h' ? `<line x1="${x}" x2="${x + w}" y1="${y + h / 2}" y2="${y + h / 2}" stroke="#2b2723" stroke-width="0.03" stroke-dasharray="0.08 0.08"/>`
+                        : `<line y1="${y}" y2="${y + h}" x1="${x + w / 2}" x2="${x + w / 2}" stroke="#2b2723" stroke-width="0.03" stroke-dasharray="0.08 0.08"/>`;
+    }
+  }
+  ZONES[L].forEach(z => { const r = z.r; s += label((r[0] + r[2]) / 2, (r[1] + r[3]) / 2, z.name, nf2.format(z.area) + ' m²', r[2] - r[0], r[3] - r[1]); });
+  if (L === 'PB') s += `<text class="hint" x="8.8" y="-0.55" font-size="0.36" text-anchor="middle">Entrada ↓</text><text class="hint" x="6" y="10.75" font-size="0.36" text-anchor="middle">Porche · jardín · mar</text>`;
+  s += northAndScale(16.4, -0.7, 0.9) + scaleBar(-0.2, 10.75, 5);
+  return s + `</svg>`;
+}
+function planExterior() {
+  let s = `<svg viewBox="-8.5 -10.2 33 38" xmlns="http://www.w3.org/2000/svg"><rect x="-8.5" y="-10.2" width="33" height="1.9" fill="#d6d1c7"/><text class="hint" x="8" y="-8.9" font-size="0.9" text-anchor="middle">Calle</text>`;
+  ZONES.EXT.forEach((z, i) => {
+    const r = z.r, isPool = z.name === 'Piscina';
+    const style = isPool ? 'fill:#9fd2df' : z.name === 'Porche con pérgola' ? 'fill:#d9c2a6' : z.name === 'Playa de piscina' ? 'fill:#efe6d6' : z.name === 'Acceso' ? 'fill:#e4dfd3' : '';
+    s += `<rect class="zx${i === S.z ? ' on' : ''}" data-z="${i}" x="${r[0]}" y="${r[1]}" width="${r[2] - r[0]}" height="${r[3] - r[1]}" style="${i === S.z ? '' : style}" stroke="#b9b29f" stroke-width="0.12"><title>${esc(z.name)}</title></rect>`;
+  });
+  s += `<rect x="0" y="0" width="16" height="10" fill="#fff" stroke="#2b2723" stroke-width="0.3" data-go="PB" style="cursor:pointer"><title>Vivienda · ver planta baja</title></rect>`;
+  s += `<rect x="0" y="0" width="12" height="10" fill="none" stroke="#2b2723" stroke-width="0.1" stroke-dasharray="0.4 0.3" pointer-events="none"/>`;
+  s += label(8, 5, 'Vivienda', 'ver planta →', 16, 10, 1.1);
+  for (const z of ZONES.EXT) if (z.name !== 'Jardín') { const r = z.r, w = r[2] - r[0], h = r[3] - r[1];
+    const y = z.name === 'Playa de piscina' ? r[3] - 1.2 : (r[1] + r[3]) / 2;
+    s += label((r[0] + r[2]) / 2, y, z.name === 'Playa de piscina' ? 'Playa de travertino' : z.name, '', z.name === 'Acceso' ? 6 : w, z.name === 'Acceso' ? 3 : h, 0.95); }
+  s += label(-3.5, 9, 'Jardín', '', 5.5, 4, 0.95);
+  s += `<text class="hint" x="8" y="27.4" font-size="0.85" text-anchor="middle">Sur · vistas al mar</text>`;
+  s += northAndScale(21.3, -6, 2) + scaleBar(-6.5, 24.4, 10, 2);
+  return s + `</svg>`;
+}
+function planSite() {
+  let s = `<svg viewBox="-10 -14 96 46" xmlns="http://www.w3.org/2000/svg"><rect x="-10" y="-14" width="96" height="4" fill="#d6d1c7"/><text class="hint" x="38" y="-11.3" font-size="2" text-anchor="middle">Calle de acceso</text>`;
+  for (const v of VILLAS) {
+    const on = v.id === S.v;
+    s += `<g data-v="${v.id}" style="cursor:pointer"><rect class="plot${on ? ' on' : ''}" x="${v.ox - 7}" y="-8" width="30" height="34" rx="0.4"><title>Villa ${v.id} · ${v.status}</title></rect>`;
+    s += `<rect class="house" x="${v.ox}" y="0" width="16" height="10"/><rect class="poolp" x="${v.ox + 2}" y="14.5" width="12" height="4"/>`;
+    s += `<text class="lbl" x="${v.ox + 8}" y="7" font-size="5" font-family="Cormorant Garamond,Georgia,serif" font-weight="600">${v.id}</text>`;
+    s += `<text class="lbl" x="${v.ox + 8}" y="23.5" font-size="1.7">${v.status}</text></g>`;
+  }
+  s += `<text class="hint" x="38" y="30.5" font-size="2" text-anchor="middle">Sur · mar Mediterráneo</text>` + northAndScale(82, -6, 3.2);
+  return s + `</svg>`;
+}
+function renderPlan() {
+  const L = S.l;
+  planEl.innerHTML = !S.v ? planSite() : L === 'PB' || L === 'P1' ? planFloor(L) : L === 'EXT' ? planExterior() : planSite();
+  document.getElementById('planTitle').textContent = S.v ? `Villa ${S.v} · ${LEVEL_NAME[L]}` : 'Plano de situación';
+  document.getElementById('planHint').textContent = !S.v || L === 'villa' ? 'Pulsa una parcela del plano' : 'Pulsa una estancia del plano';
+}
+planEl.addEventListener('click', e => {
+  const z = e.target.closest('[data-z]'), v = e.target.closest('[data-v]'), g = e.target.closest('[data-go]');
+  if (g) return go({ l: g.dataset.go, z: null });
+  if (z) return go({ z: +z.dataset.z === S.z ? null : +z.dataset.z });
+  if (v) return go({ v: v.dataset.v, l: 'villa', z: null });
+});
+
+// ------------------------------------------------------------------ FICHA
+const cardEl = document.getElementById('card');
+// en móvil la ficha va debajo del visor (fuera del recuadro 3D)
+{ const mq = matchMedia('(max-width:820px)'), place = () => mq.matches ? viewer.after(cardEl) : viewer.append(cardEl);
+  mq.addEventListener('change', place); place(); }
+const dormOf = L => ZONES[L].filter(z => /Dormitorio/.test(z.name)).length;
+const bathOf = L => ZONES[L].filter(z => /Baño|Aseo/.test(z.name)).length;
+function renderCard() {
+  const avail = VILLAS.filter(v => v.status === 'Disponible');
+  if (!S.v) {
+    cardEl.innerHTML = `<div class="k">Promoción</div><h3>Residencial Albada</h3><p class="sub">3 villas en parcelas de 1.020 m² · Altea</p>
+      <div class="price">${eur(Math.min(...avail.map(v => v.price)))}<small>precio desde</small></div>
+      <div class="grid"><div>Disponibles<b>${avail.length} de ${VILLAS.length}</b></div><div>Construida<b>${BUILT} m²</b></div>
+      <div>Dormitorios<b>4</b></div><div>Baños<b>3 + aseo</b></div></div>
+      <div class="acts">${VILLAS.map(v => `<button class="btn btn-line btn-sm" data-cv="${v.id}">Villa ${v.id}</button>`).join('')}</div>`;
+    return;
+  }
+  const v = V(S.v), head = (k, t, sub) => `<div class="k">${k}</div><h3>${t}</h3><p class="sub">${sub}</p>`;
+  const price = `<div class="price">${eur(v.price)}<small>precio de la villa</small></div>`;
+  if (S.l === 'villa') {
+    cardEl.innerHTML = head(`Villa ${v.id} · <span class="${tagCls(v.status)}">${v.status}</span>`, `Villa ${v.id}`, v.note) + price +
+      `<div class="grid"><div>Construida<b>${BUILT} m²</b></div><div>Útil<b>${m2(UTIL.PB + UTIL.P1)}</b></div>
+       <div>Parcela<b>1.020 m²</b></div><div>Terraza<b>${m2(TERRACE.area)}</b></div>
+       <div>Dormitorios<b>4</b></div><div>Baños<b>3 + aseo</b></div>
+       <div>Orientación<b>${v.orient}</b></div><div>Piscina<b>12 × 4 m</b></div></div>
+       <div class="acts"><button class="btn btn-dark btn-sm" data-cl="PB">Ver plantas →</button><a class="btn btn-line btn-sm" href="#contacto" data-visit="${v.id}">Solicitar visita</a></div>`;
+  } else if (S.z == null) {
+    const L = S.l, zs = ZONES[L];
+    const tot = L === 'EXT' ? 30 * 34 - 16 * 10 : UTIL[L];
+    cardEl.innerHTML = head(`Villa ${v.id}`, LEVEL_NAME[L],
+        L === 'EXT' ? 'Jardín, porche y piscina de la parcela' : `${zs.length} estancias · ${L === 'PB' ? 'día + suite de invitados' : 'zona de noche + terraza'}`) +
+      `<div class="grid"><div>${L === 'EXT' ? 'Superficie libre' : 'Superficie útil'}<b>${m2(tot, L === 'EXT')}</b></div>
+       <div>${L === 'EXT' ? 'Piscina' : 'Dormitorios'}<b>${L === 'EXT' ? '12 × 4 m' : dormOf(L)}</b></div>
+       <div>${L === 'EXT' ? 'Porche' : 'Baños'}<b>${L === 'EXT' ? '36 m²' : bathOf(L)}</b></div>
+       <div>Orientación<b>${L === 'EXT' ? 'Jardín al sur' : 'Sur (salón y dormitorios)'}</b></div></div>
+       <ul class="rlist">${zs.map((z, i) => `<li data-cz="${i}">${esc(z.name)}<span>${m2(z.area, z.approx)}</span></li>`).join('')}</ul>${price}`;
+  } else {
+    const z = ZONES[S.l][S.z];
+    cardEl.innerHTML = head(`Villa ${v.id} · ${LEVEL_NAME[S.l]}`, esc(z.name), z.extra || (z.r === PLOT ? 'Jardín mediterráneo con olivos, cipreses y lavanda' : 'Medidas interiores a cara de tabique')) +
+      `<div class="grid"><div>Superficie<b>${m2(z.area, z.approx)}</b></div><div>Dimensiones<b>${z.r === PLOT ? '30,00 × 34,00 m' : dims(z.r)}</b></div>
+       <div style="grid-column:1/-1">Orientación<b>${z.orient}</b></div></div>${price}
+       <div class="acts" style="margin-top:12px"><button class="btn btn-line btn-sm" data-cz="-1">← ${LEVEL_NAME[S.l]}</button><a class="btn btn-dark btn-sm" href="#contacto" data-visit="${v.id}">Solicitar visita</a></div>`;
+  }
+}
+cardEl.addEventListener('click', e => {
+  const t = e.target.closest('[data-cv],[data-cl],[data-cz],[data-visit]'); if (!t) return;
+  if (t.dataset.cv) go({ v: t.dataset.cv, l: 'villa', z: null });
+  else if (t.dataset.cl) go({ l: t.dataset.cl, z: null });
+  else if (t.dataset.cz != null) go({ z: +t.dataset.cz < 0 ? null : +t.dataset.cz });
+  else if (t.dataset.visit) document.getElementById('formVilla').value = t.dataset.visit;
+});
+
+// ------------------------------------------------------------------ SELECTOR (villas + plantas) y migas
+const listEl = document.getElementById('villaList'), tabsEl = document.getElementById('tabs'), crumbsEl = document.getElementById('crumbs');
+function renderUI() {
+  listEl.innerHTML = VILLAS.map(v => `<button class="vbtn${v.id === S.v ? ' on' : ''}" data-v="${v.id}"><i>${v.id}</i>
+    <span><b>Villa ${v.id}</b><small>${v.note}</small></span><span class="p">${eur(v.price)}<br><span class="${tagCls(v.status)}">${v.status}</span></span></button>`).join('');
+  tabsEl.querySelectorAll('button').forEach(b => { b.disabled = !S.v; b.classList.toggle('on', !!S.v && b.dataset.l === S.l); });
+  const c = [['Residencial Albada', () => go({ v: null })]];
+  if (S.v) c.push([`Villa ${S.v}`, () => go({ l: 'villa', z: null })]);
+  if (S.v && S.l !== 'villa') c.push([LEVEL_NAME[S.l], () => go({ z: null })]);
+  if (S.z != null) c.push([ZONES[S.l][S.z].name, null]);
+  crumbsEl.innerHTML = ''; c.forEach(([t, f]) => { const b = document.createElement('button'); b.textContent = t; if (f) b.onclick = f; crumbsEl.append(b); });
+}
+listEl.addEventListener('click', e => { const b = e.target.closest('[data-v]'); if (b) go({ v: b.dataset.v, l: S.v === b.dataset.v ? S.l : 'villa', z: null }); });
+tabsEl.addEventListener('click', e => { const b = e.target.closest('[data-l]'); if (b && !b.disabled) go({ l: b.dataset.l, z: null }); });
+document.getElementById('btnOverview').addEventListener('click', () => go({ v: null }));
+
+// ------------------------------------------------------------------ CLIC Y HOVER EN EL MODELO 3D
+const ray = new THREE.Raycaster(), ptr = new THREE.Vector2();
+let down = null, hovered = null;
+function hit(e) {
+  const r = renderer.domElement.getBoundingClientRect();
+  ptr.set(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1);
+  ray.setFromCamera(ptr, camera);
+  const o = ray.intersectObjects(overlay.children, false)[0];
+  if (o) return { zone: o.object.userData.zone, obj: o.object };
+  const p = ray.intersectObjects(VILLAS.map(v => v.pick), false)[0];
+  return p ? { villa: p.object.userData.villa } : null;
+}
+renderer.domElement.addEventListener('pointerdown', e => { down = [e.clientX, e.clientY]; if (fly) { fly = null; controls.enabled = true; } });
+renderer.domElement.addEventListener('pointerup', e => {
+  if (!down || Math.hypot(e.clientX - down[0], e.clientY - down[1]) > 5) return; down = null;
+  const h = hit(e); if (!h) return;
+  if (h.zone != null) go({ z: h.zone === S.z ? null : h.zone });
+  else if (h.villa !== S.v) go({ v: h.villa, l: 'villa', z: null });
+});
+renderer.domElement.addEventListener('pointermove', e => {
+  if (e.buttons) return;
+  const h = hit(e);
+  if (hovered && hovered.material === matH) hovered.material = matZ;
+  hovered = h && h.obj && h.obj.material === matZ ? h.obj : null;
+  if (hovered) hovered.material = matH;
+  renderer.domElement.style.cursor = h && (h.zone != null || h.villa !== S.v) ? 'pointer' : 'grab';
+});
+
+// ------------------------------------------------------------------ BUCLE (se pausa cuando el visor no está en pantalla)
+let visible = true;
+new IntersectionObserver(es => { visible = es[0].isIntersecting; }, { rootMargin: '100px' }).observe(viewer);
+const clock = new THREE.Clock(); let t = 0;
+renderer.setAnimationLoop(() => {
+  const dt = Math.min(clock.getDelta(), 0.1);
+  if (!visible) return;
+  t += dt;
+  if (fly) {
+    fly.t += dt; const k = ease(Math.min(1, fly.t / fly.dur));
+    camera.position.lerpVectors(fly.p0, fly.p1, k); camera.position.y += Math.sin(Math.PI * k) * fly.lift;
+    controls.target.lerpVectors(fly.t0, fly.t1, k);
+    if (fly.t >= fly.dur) { fly = null; controls.enabled = true; }
+  }
+  const v = S.v && V(S.v); if (v) v.frameMat.opacity = 0.65 + 0.3 * Math.sin(t * 3);
+  controls.update();
+  renderer.render(scene, camera); labelRenderer.render(scene, camera);
+});
+
+// ------------------------------------------------------------------ IMAGEN DEL HERO: render 1920×1080 de las tres villas
+function heroShot() {
+  const sz = renderer.getSize(new THREE.Vector2()), pr = renderer.getPixelRatio(), asp = camera.aspect;
+  const keep = { p: camera.position.clone(), t: controls.target.clone() };
+  VILLAS.forEach(v => v.frame.visible = false);
+  const W = innerWidth < 700 ? 1080 : 1920, H = innerWidth < 700 ? 1500 : 1080;
+  renderer.setPixelRatio(1); renderer.setSize(W, H, false); camera.aspect = W / H; camera.updateProjectionMatrix();
+  if (W > H) { camera.position.set(CENTER_X + 26, 24, 70); camera.lookAt(CENTER_X - 2, 3, 2); }
+  else { camera.position.set(CENTER_X + 8, 34, 82); camera.lookAt(CENTER_X, 4, 4); }
+  renderer.render(scene, camera); renderer.render(scene, camera);
+  const url = renderer.domElement.toDataURL('image/jpeg', 0.86);
+  renderer.setPixelRatio(pr); renderer.setSize(sz.x, sz.y, false); camera.aspect = asp; camera.updateProjectionMatrix();
+  camera.position.copy(keep.p); controls.target.copy(keep.t); camera.lookAt(keep.t);
+  VILLAS.forEach(v => v.frame.visible = v.id === S.v);
+  const hi = document.getElementById('heroImg'); hi.style.backgroundImage = `url(${url})`; requestAnimationFrame(() => hi.classList.add('on'));
+}
+
+// ------------------------------------------------------------------ ARRANQUE
+{
+  const p = new URLSearchParams(location.hash.slice(1));
+  const v = p.get('v'), l = p.get('l'), z = p.get('z');
+  go({ v: V(v) ? v : null, l: ['villa', 'PB', 'P1', 'EXT'].includes(l) ? l : 'villa', z: z != null && z !== '' ? +z : null }, true);
+  requestAnimationFrame(() => requestAnimationFrame(() => {
+    heroShot();
+    document.getElementById('loading').classList.add('off');
+    if (V(v) && innerHeight < 1600) document.getElementById('explorar').scrollIntoView();
+  }));
+}
+</script>
+
+<script>
+// ---------- interfaz general de la página (no depende de Three.js)
+const VILLAS_UI = [
+  { id: 'A', status: 'Disponible', price: 1195000, orient: 'Sur · Oeste libre' },
+  { id: 'B', status: 'Reservada', price: 1150000, orient: 'Sur' },
+  { id: 'C', status: 'Disponible', price: 1260000, orient: 'Sur · Este libre' },
+];
+const eurUI = p => new Intl.NumberFormat('es-ES', { useGrouping: 'always' }).format(p) + ' €';
+const clsUI = s => s === 'Disponible' ? 'tag' : s === 'Reservada' ? 'tag res' : 'tag sold';
+document.getElementById('fromPrice').textContent = eurUI(Math.min(...VILLAS_UI.filter(v => v.status === 'Disponible').map(v => v.price)));
+document.getElementById('availTxt').textContent = VILLAS_UI.filter(v => v.status === 'Disponible').length + ' disponibles';
+document.getElementById('tbody').innerHTML = VILLAS_UI.map(v => `<tr><td class="v">Villa ${v.id}</td><td>1.020 m²</td><td>280 m²</td><td>240,29 m²</td><td>4</td><td>3 + aseo</td>
+  <td>${v.orient}</td><td><span class="${clsUI(v.status)}">${v.status}</span></td><td class="pr">${eurUI(v.price)}</td>
+  <td><a class="btn btn-line btn-sm" href="#v=${v.id}&l=villa" data-go3d="${v.id}">Ver en 3D</a></td></tr>`).join('');
+document.getElementById('tbody').addEventListener('click', e => {
+  const a = e.target.closest('[data-go3d]'); if (!a) return; e.preventDefault();
+  document.getElementById('explorar').scrollIntoView({ behavior: 'smooth' });
+  if (window.ALBADA) window.ALBADA.go({ v: a.dataset.go3d, l: 'villa', z: null });
+});
+const fv = document.getElementById('formVilla');
+VILLAS_UI.forEach(v => fv.insertAdjacentHTML('beforeend', `<option value="${v.id}"${v.status !== 'Disponible' ? ' disabled' : ''}>Villa ${v.id} · ${v.status} · ${eurUI(v.price)}</option>`));
+
+// nav sólida al hacer scroll + menú móvil
+const nav = document.getElementById('nav'), menu = document.getElementById('menu'), mb = document.getElementById('menuBtn');
+const onScroll = () => nav.classList.toggle('solid', scrollY > 40 || menu.classList.contains('open'));
+addEventListener('scroll', onScroll, { passive: true }); onScroll();
+mb.addEventListener('click', () => { const o = menu.classList.toggle('open'); mb.setAttribute('aria-expanded', o); mb.textContent = o ? '✕' : '☰'; onScroll(); });
+menu.addEventListener('click', e => { if (e.target.closest('a')) { menu.classList.remove('open'); mb.textContent = '☰'; mb.setAttribute('aria-expanded', false); onScroll(); } });
+
+// aparición suave
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: 0.12 });
+document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+// formulario de demostración (no envía nada)
+document.getElementById('form').addEventListener('submit', e => {
+  e.preventDefault();
+  const f = e.target, ok = document.getElementById('formOk');
+  if (!f.checkValidity()) { f.reportValidity(); return; }
+  ok.textContent = `Gracias, ${f.nombre.value.trim()}. En una web real te llamaríamos en menos de 24 h. Esta es una demostración y no se ha enviado ningún dato.`;
+  ok.style.display = 'block'; f.querySelector('button[type=submit]').disabled = true;
+});
+</script>
+</body>
+</html>
